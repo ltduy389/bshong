@@ -67,9 +67,7 @@
 		<td class='sitetabs' id="tab_phieukhamphu_lichsu" onclick="lichsushow('tab_phieukhamphu_lichsu')" style='width:130px;text-align:center'>Phiếu khám Phụ</td>
 		<td class='sitetabs' id="tab_phieukhamhiemmuon_lichsu" onclick="lichsushow('tab_phieukhamhiemmuon_lichsu')" style='width:170px;text-align:center'>Phiếu khám hiếm muộn</td>
 		<td class='sitetabs' id="tab_donthuoc_lichsu" onclick="lichsushow('tab_donthuoc_lichsu')" style='width:100px;text-align:center'>Đơn thuốc</td>
-		<?php if (isset($phieukham->loai) && $phieukham->loai === 'khamnamkhoa') { ?>
 		<td class='sitetabs' id="tab_phieukhamnamkhoa_lichsu" onclick="lichsushow('tab_phieukhamnamkhoa_lichsu')" style='width:150px;text-align:center'>Phiếu khám Nam khoa</td>
-		<?php } ?>
 	</tr>
 </table>
 <div id="div_phieukhamthai_lichsu"  >
@@ -104,8 +102,8 @@
 	</table>
 	<iframe style="width:100%;height:30cm;border:none" src="./frames/phieukhamhiemmuon_Inketqua_leo.php?mahs=<?= $mahs ?>&in=0"></iframe>
 </div>
-<?php if (isset($phieukham->loai) && $phieukham->loai === 'khamnamkhoa') { ?>
 <div id="div_phieukhamnamkhoa_lichsu" style="display:none">
+	<?php if (isset($phieukham->loai) && $phieukham->loai === 'khamnamkhoa') { ?>
 	<table style="width:100%;font-size:9pt" border="0" cellpadding="0" cellspacing="0">
 		<tr>
 			<td style="width:30%"></td>
@@ -116,8 +114,10 @@
 		</tr>
 	</table>
 	<iframe title="Phiếu khám nam khoa" style="width:100%;height:30cm;border:none" src="./frames/phieukhamnamkhoa_Inketqua_leo.php?mahs=<?php echo $mahs ?>&amp;in=0"></iframe>
+	<?php } else { ?>
+	<p style="padding:10px">Hồ sơ này chưa có phiếu khám nam khoa đã lưu.</p>
+	<?php } ?>
 </div>
-<?php } ?>
 <script>lichsushow('<?php echo $tablichsu ?>');</script>
 <div style='display:none' id='div_donthuoc_lichsu'>
 	<div style='width:100%;'>

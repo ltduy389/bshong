@@ -5,6 +5,7 @@
 !/.env.example
 
 # Local IIS and legacy PHP runtime
+/web.config
 /.runtime/
 
 # Runtime logs and generated/uploaded data

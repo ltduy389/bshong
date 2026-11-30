@@ -220,6 +220,9 @@ class donthuoc { function Set_mahs($value) {} function LayDanhSachKeDon() { retu
             legacy = request(read, {'_mahs':'HSCONFLICT'})
             assert legacy['mahs'] == 'HSCONFLICT' and legacy['loai'] == kind and legacy['ngaykham'] == '30/11/2026'
             old_history = request('frames/fr_lichsukham.php', get={'mahs':'HSCONFLICT'}, as_json=False)
+            assert 'id="tab_phieukhamnamkhoa_lichsu"' in old_history
+            assert 'Hồ sơ này chưa có phiếu khám nam khoa đã lưu.' in old_history
+            assert 'title="Phiếu khám nam khoa"' not in old_history
             assert 'In phiếu nam khoa' not in old_history
             assert sql("SELECT huongxutri FROM pk_phieukhamphusan WHERE mahs='HSCONFLICT'").strip() == 'GIU NGUYEN'
             assert before == sql("SELECT * FROM pk_hoso WHERE mahs='HSCONFLICT'")
