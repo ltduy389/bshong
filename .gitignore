@@ -4,6 +4,9 @@
 /.env.*
 !/.env.example
 
+# Local IIS and legacy PHP runtime
+/.runtime/
+
 # Runtime logs and generated/uploaded data
 /log/**
 !/log/**/
