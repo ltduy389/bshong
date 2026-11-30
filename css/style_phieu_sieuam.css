@@ -1,0 +1,195 @@
+
+
+.dathanhtoan
+{
+    float: left;margin-top: -5%; background: #CCC; position: fixed;width: 100%;height: 100%;
+    opacity: 0;
+    z-index: 999;
+}
+
+.cell_trai
+{
+ border-left: 1px #a8def9 solid;
+ border-bottom: 1px #a8def9 solid;
+}
+
+.cell_phai
+{
+border-left: 1px #a8def9 solid;
+ border-bottom: 1px #a8def9 solid;
+border-right: 1px #a8def9 solid;
+}
+
+
+._phandauphieunhap
+{
+    height:auto;
+    
+    CLEAR: both;
+}
+._kq_cuabs
+{
+   width: 13cm;resize: none;
+   margin-left: 20px;
+   CLEAR: both;
+   font-family: Ubuntu;
+  
+  
+}
+input._kq_cuabs
+{
+   width: 11.5cm;resize: none;
+   margin-left: 20px;
+   CLEAR: both;
+
+  
+}
+#vung_kq
+{
+    height:auto;
+    width: 100%;
+    background-color: #dbf2fd;
+    
+    CLEAR: both;
+}
+
+.khungnhaplieu{
+    width: 100%;
+    border: 1px #CCC solid;
+    margin-top: 20px;
+    float: left;
+    border-radius: 2px;
+    }
+.khungnhaplieu_noidung
+{ width: 99%;
+  height: auto;
+
+  margin: auto;
+}
+.khungnhaplieu_header
+{
+  width: 20%;
+  background:url('../images/khungnhaplieu_header.jg') repeat-x;
+  margin-top: 2px;
+}
+.editor
+{
+    width: 100%;
+    height:57px;
+    background: white;
+    border: 1px 626362 solid;
+}
+
+._VKS_frm
+{
+    width: 57%; border-radius: 5px;
+    float: left;
+    height: 600px;
+    margin-top: -120px;
+    display: none;
+    background-color: #62BBE9;
+    background: -moz-linear-gradient(bottom, #62BBE9 30%, #d8ebf9 70%);
+    background: -o-linear-gradient(bottom, #62BBE9 30%, #d8ebf9 70%);
+    background: -ms-linear-gradient(bottom,#62BBE9 30%, #d8ebf9 70%);
+    background: -webkit-gradient(linear,left bottom,left top,color-stop(0.3, #62BBE9),color-stop(0.7, #d8ebf9));
+    position: fixed;
+    z-index:99999;
+ 
+}
+.bar-sa {
+    width: 100%; float: left; margin-top:0px;border-top: 1px #003399 solid;background: rgb(226,226,226); /* Old browsers */
+background: -moz-linear-gradient(top, rgba(226,226,226,1) 0%, rgba(219,219,219,1) 50%, rgba(209,209,209,1) 51%, rgba(254,254,254,1) 100%); /* FF3.6+ */
+background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(226,226,226,1)), color-stop(50%,rgba(219,219,219,1)), color-stop(51%,rgba(209,209,209,1)), color-stop(100%,rgba(254,254,254,1))); /* Chrome,Safari4+ */
+background: -webkit-linear-gradient(top, rgba(226,226,226,1) 0%,rgba(219,219,219,1) 50%,rgba(209,209,209,1) 51%,rgba(254,254,254,1) 100%); /* Chrome10+,Safari5.1+ */
+background: -o-linear-gradient(top, rgba(226,226,226,1) 0%,rgba(219,219,219,1) 50%,rgba(209,209,209,1) 51%,rgba(254,254,254,1) 100%); /* Opera 11.10+ */
+background: -ms-linear-gradient(top, rgba(226,226,226,1) 0%,rgba(219,219,219,1) 50%,rgba(209,209,209,1) 51%,rgba(254,254,254,1) 100%); /* IE10+ */
+background: linear-gradient(to bottom, rgba(226,226,226,1) 0%,rgba(219,219,219,1) 50%,rgba(209,209,209,1) 51%,rgba(254,254,254,1) 100%); /* W3C */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e2e2e2', endColorstr='#fefefe',GradientType=0 ); /* IE6-9 */
+}
+
+
+.tim:hover { border: 1px #004400 solid}
+.tim{background: #12A51B; color: white; border: none; cursor: pointer}
+.font_sa { font-weight: bold; }
+.font_sa input 
+{
+    cursor: pointer; color: #00008B; border:none; border-bottom: 1px #00008B dotted; width:70%; text-align:center;
+   
+}
+.frmdialog{
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0; 
+    width: 100%;
+    height: 100%;
+    display: none; 
+    text-align: center;
+    vertical-align: middle;
+    background-color: rgba(74, 90, 0, 0.47);   
+    position: absolute;
+    margin: 0;
+    padding: 0; 
+    
+    z-index: 101;
+    display: none;
+}
+.Module{
+    border-collapse: collapse;
+    text-align: left;
+    background-color: #F2F5F7;
+    opacity: 10;
+    filter: alpha(opacity=10);
+    -moz-opacity: 1;
+    border: 2px solid #2788B4;
+    -webkit-box-shadow: 15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+    -moz-box-shadow:    15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+    box-shadow:         15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+}
+
+.frmdialog table{
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+     
+}
+ 
+.frmdialog table.Module{
+    border-collapse: collapse;
+    text-align: left;
+    background-color: #F2F5F7;
+    opacity: 10;
+    filter: alpha(opacity=10);
+    -moz-opacity: 1;
+    border: 2px solid #2788B4;
+    -webkit-box-shadow: 15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+    -moz-box-shadow:    15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+    box-shadow:         15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+}
+
+.frmdialog .frmdialog_footer{
+    padding: 5px 5px;
+    text-align: right;
+    background-color: #D7EBF9;
+}
+
+table.Module tr th{
+    background-color: #2788B4;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 13pt;
+    color: #fff;
+    
+}
+
+table.Module tr th input{
+    background-color: #2788B4;
+    border: #2788B4 1px solid;
+    color: #fff;
+    font-weight: bold;
+}
+table.Module tr th input:hover{ 
+    color: #FCE7E3;
+    border: #FCE7E3 1px solid; 
+}
+

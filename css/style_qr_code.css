@@ -1,0 +1,156 @@
+img{
+    border:0;
+} 
+
+#main_body_qrcode{ 
+    width:500px;
+    display:none;
+} 
+
+#v{
+    width:320px;
+    height:240px;
+}
+
+#qr-canvas{
+    display:none;
+}
+
+#qrfile{
+    width:320px;
+    height:240px;
+}
+
+#mp1{
+    text-align:center;
+}
+
+#imghelp{
+    position:relative;
+    left:0px;
+    top:-30px; 
+    border: 1px solid #999;
+    border-radius: 15px;
+    cursor: pointer;
+    background-image: url(../images/bg_input_qr.png);
+    background-color: -webkit-linear-gradient(top, #f9f9f9, #e3e3e3)
+}
+.loadFile {
+    background-image: url(../images/bg_input_qr.png);
+}
+
+.selector {
+    margin:0;
+    padding:0;
+    cursor:pointer;
+    margin-bottom:-5px;
+}
+
+#outdiv {
+    width: 500px;
+    height: 240px; 
+    border: 1px solid #009EC3;
+    padding: 3px;
+    -webkit-box-shadow: inset 0px 0px 1px 1px #009EC3;
+    -moz-box-shadow:    inset 0px 0px 1px 1px #009EC3;
+    box-shadow:         inset 0px 0px 1px 1px #009EC3;
+}
+
+#result{
+    border: 1px solid #009EC3;
+    -webkit-box-shadow: inset 0px 0px 1px 1px #009EC3;
+    -moz-box-shadow:    inset 0px 0px 1px 1px #009EC3;
+    box-shadow:         inset 0px 0px 1px 1px #009EC3;
+    padding: 0px;
+    width: 500px;
+    min-height: 200px;
+    padding: 3px;
+}
+
+.tsel{
+    padding: 0;  
+    
+}
+
+.bg_qr{
+    text-align: center;
+    background: #2788B4;
+    height: 40px;
+    border-spacing: 0;
+    border-radius: 20px;
+}
+
+.loadFile {
+    color: transparent;
+    box-sizing: border-box;
+    display: inline-block;
+    overflow: hidden;
+    -webkit-appearance: none;
+    -webkit-box-sizing: border-box;
+    cursor: pointer;
+    display: block !important;
+    width: 100% !important;
+    height: 27px !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+   
+}
+
+.loadFile::-webkit-file-upload-button {
+    visibility: hidden;
+}
+
+.loadFile::before {
+    content: 'Chọn hình thẻ BHYT';
+    color: black;
+    display: inline-block;
+    background: -webkit-linear-gradient(top, #f9f9f9, #e3e3e3);
+    border: 1px solid #999;
+    border-radius: 3px;
+    padding: 5px 8px;
+    outline: none;
+    white-space: nowrap;
+    -webkit-user-select: none;
+    cursor: pointer;
+    text-shadow: 1px 1px #fff;
+    font-size: 10pt;
+    background: #F0F8FF; 
+}
+
+.loadFile:hover::before {
+    border-color: black;
+}
+
+.loadFile:active {
+    outline: 0;
+}
+
+.loadFile:active::before {
+    background: -webkit-linear-gradient(top, #e3e3e3, #f9f9f9); 
+}
+
+table.qr_thongtin{ 
+    border-spacing: 0;
+    width: 100%;
+    margin-top: 5px; 
+}
+  
+.qr_thongtin td:hover {
+    cursor: default;
+}
+
+.qr_thongtin td{
+    padding-left: 3px;
+}
+
+.qr_thongtin tr:hover{
+    background: #F0F8FF;
+}
+
+.qr_thongtin td{
+    border-bottom: 1px dotted #2788B4;
+}
+
+.qr_thongtin .qr_thongtin_l{
+    padding-left: 3px;
+}

@@ -1,0 +1,61 @@
+html, body{
+  margin:0;
+  padding:0;
+  height:100%;
+}
+section {
+  position: relative;
+  
+  padding-top: 37px;
+  background: #4288CC;
+}
+
+section.positioned {
+  position: absolute;
+  top:100px;
+  left:100px;
+  width:700px;
+  
+}
+.container {
+  overflow-y: auto;
+  height: 700px;
+  border-bottom: 1px solid #4288CC;
+}
+table {
+  border-spacing: 0;
+  width:100%;
+}
+td + td {
+  border-left:1px solid #4288CC;
+}
+td, th {
+  border-bottom:1px solid #4288CC;
+  background: #d4e3e5;
+  color: #000;
+  padding: 2px;
+}
+th {
+  height: 0;
+  line-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  color: transparent;
+  border: none;
+  white-space: nowrap;
+  text-align: center;
+}
+th div{
+  position: absolute;
+  background: transparent;
+  color: #fff;
+  padding: 9px 25px;
+  top: 0;
+  margin-left: -25px;
+  line-height: normal;
+  border: none;
+  text-align: center;
+}
+th:first-child div{
+  border: none;
+}

@@ -1,0 +1,396 @@
+@font-face { 
+    font-family: "Ubuntu"; 
+    src: url("../fonts/Ubuntu-R.ttf"); 
+}
+@font-face { 
+    font-family: "Code-128"; 
+    src: url("../fonts/Code-128.ttf"); 
+}
+@font-face { 
+    font-family: "Roboto"; 
+    src: url("../fonts/Roboto-Light.ttf"); 
+}
+@font-face { 
+    font-family: "Open Sans"; 
+    src: url("../fonts/OpenSans.ttf"); 
+}
+@font-face { 
+    font-family: "Noto Sans"; 
+    src: url("../fonts/NotoSans.ttf"); 
+}
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0 auto;
+    font-family: NotoSans;
+    font-size:10pt;
+/* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#deefff+0,98bede+100;Blue+3D+%2310 */
+background: #deefff; /* Old browsers */
+background: -moz-linear-gradient(top, #deefff 0%, #98bede 100%); /* FF3.6-15 */
+background: -webkit-linear-gradient(top, #deefff 0%,#98bede 100%); /* Chrome10-25,Safari5.1-6 */
+background: linear-gradient(to bottom, #deefff 0%,#98bede 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#deefff', endColorstr='#98bede',GradientType=0 ); /* IE6-9 */
+
+}
+
+#TrangWeb{
+    width: 1100px;
+    margin: 30px auto;
+    background: #FFF;
+    -webkit-box-shadow:0 0 10px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow:0 0 10px rgba(0, 0, 0, 0.5);
+    box-shadow:0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+#PhanDau{
+    width: 1090px;
+    background: url(../images/banner.jpg);
+    /*background: url(../images/banner-nam-moi-wweb.png);*/
+	background-repeat:no-repeat;
+	background-size: 100% 100%;
+    padding-top: 105px;
+    padding-left: 10px;
+   /* height: 25px;*/
+    height: 25px;
+}
+
+#ThongTinCaNhan {
+    height: 30px;
+    margin: 2px;
+    padding-left: 10px;
+    padding-top: 1px;
+    border: 1px solid #3D6FA9;
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -ms-border-radius: 5px;
+    -o-border-radius: 5px;
+    -webkit-box-shadow:0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset;
+    -moz-box-shadow:0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset;
+    box-shadow:0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset;
+}
+
+img{
+    border: 0;
+}
+
+span.TrangThai {
+    color: #1E90FF;
+    font-weight: bold;
+    height: 24px;
+    margin-right: 20px;
+    text-shadow: #00FFFF 0.1em 0.1em 0.2em;
+}
+
+i.ThoiGian{
+    padding-right: 475px;
+    color: #00A3FF;
+    font-weight: bold;
+    text-shadow: #000 0.1em 0.1em 0.1em;
+}
+ 
+#PhanGiua{
+    margin:5px 0 5px 0;
+    width: 1100px;
+    font: normal 13px Verdana;
+}
+
+.CongViecRieng{
+    clear: both;
+    margin:5px;
+    width: 1080px;
+    height: auto;
+    border-top: 1px solid #CCC;
+}
+
+.CongViecRieng h3{
+    padding-top: 5px;
+}
+
+img.HinhAnh{margin-right: 5px;}
+table{border-collapse: collapse;}
+table.NghiepVu{margin-top:10px}
+
+.PhanHe{
+    width: 235px;
+    height:33px;
+    float: left;
+    font: normal 14px Verdana;
+    font-weight: bold;
+    color: #1E90FF;
+    padding: 5px;
+    padding-left: 20px;
+    margin: 5px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+
+.PhanHe:hover{
+    box-shadow: 0 1px #FFFFFF inset, 0 1px 3px rgba(34, 25, 25, 0.4);
+    -webkit-box-shadow: 0 2px #FFFFFF, 0 2px 3px rgba(34, 25, 25, 0.4);
+    -ms-box-shadow: 0 1px #FFFFFF inset, 0 1px 3px rgba(34, 25, 25, 0.4);
+    -moz-box-shadow: 0 1px #FFFFFF inset, 0 1px 3px rgba(34, 25, 25, 0.4);
+    -o-box-shadow: 0 1px #FFFFFF inset, 0 1px 3px rgba(34, 25, 25, 0.4);
+    color: #FF0000;
+    background: rgb(225,255,255); /* Old browsers */
+    background: -moz-linear-gradient(-45deg,  rgba(225,255,255,1) 0%, rgba(253,255,255,1) 8%, rgba(253,255,255,1) 8%, rgba(225,255,255,1) 12%, rgba(225,255,255,1) 22%, rgba(225,255,255,1) 22%, rgba(230,248,253,1) 30%, rgba(200,238,251,1) 92%, rgba(190,228,248,1) 100%, rgba(177,216,245,1) 100%, rgba(190,228,248,1) 101%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, right bottom, color-stop(0%,rgba(225,255,255,1)), color-stop(8%,rgba(253,255,255,1)), color-stop(8%,rgba(253,255,255,1)), color-stop(12%,rgba(225,255,255,1)), color-stop(22%,rgba(225,255,255,1)), color-stop(22%,rgba(225,255,255,1)), color-stop(30%,rgba(230,248,253,1)), color-stop(92%,rgba(200,238,251,1)), color-stop(100%,rgba(190,228,248,1)), color-stop(100%,rgba(177,216,245,1)), color-stop(101%,rgba(190,228,248,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(-45deg,  rgba(225,255,255,1) 0%,rgba(253,255,255,1) 8%,rgba(253,255,255,1) 8%,rgba(225,255,255,1) 12%,rgba(225,255,255,1) 22%,rgba(225,255,255,1) 22%,rgba(230,248,253,1) 30%,rgba(200,238,251,1) 92%,rgba(190,228,248,1) 100%,rgba(177,216,245,1) 100%,rgba(190,228,248,1) 101%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(-45deg,  rgba(225,255,255,1) 0%,rgba(253,255,255,1) 8%,rgba(253,255,255,1) 8%,rgba(225,255,255,1) 12%,rgba(225,255,255,1) 22%,rgba(225,255,255,1) 22%,rgba(230,248,253,1) 30%,rgba(200,238,251,1) 92%,rgba(190,228,248,1) 100%,rgba(177,216,245,1) 100%,rgba(190,228,248,1) 101%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(-45deg,  rgba(225,255,255,1) 0%,rgba(253,255,255,1) 8%,rgba(253,255,255,1) 8%,rgba(225,255,255,1) 12%,rgba(225,255,255,1) 22%,rgba(225,255,255,1) 22%,rgba(230,248,253,1) 30%,rgba(200,238,251,1) 92%,rgba(190,228,248,1) 100%,rgba(177,216,245,1) 100%,rgba(190,228,248,1) 101%); /* IE10+ */
+    background: linear-gradient(135deg,  rgba(225,255,255,1) 0%,rgba(253,255,255,1) 8%,rgba(253,255,255,1) 8%,rgba(225,255,255,1) 12%,rgba(225,255,255,1) 22%,rgba(225,255,255,1) 22%,rgba(230,248,253,1) 30%,rgba(200,238,251,1) 92%,rgba(190,228,248,1) 100%,rgba(177,216,245,1) 100%,rgba(190,228,248,1) 101%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e1ffff', endColorstr='#bee4f8',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+}
+
+.NoiDungHome{
+	width: 1090px;
+    /*box-shadow:#B5B5B5 0 1px 2px 0;
+    -ms-box-shadow:#B5B5B5 0 1px 2px 0;
+    -moz-box-shadow:#B5B5B5 0 1px 2px 0;
+	-webkit-box-shadow:#B5B5B5 0 1px 3px 0;
+	background-color:#FBFDFF;
+	background-position:initial initial;
+	background-repeat:initial initial;
+	border-bottom-left-radius:1px;
+	border-bottom-right-radius:1px;
+	border-color: #DDDDDD #DDDDDD;
+	border-style:solid;
+	border-width:1px 1px 2px;
+	margin: 10px 5px 10px 5px;
+	padding-bottom: 10px;
+	padding-top: 10px;*/
+}
+
+#PhanCuoi {
+    text-align: center;
+    width:auto;
+    height:53px;
+    margin-top: 5px;
+    padding-top: 7px;
+    border-bottom:1px solid #CCC;
+    background: rgb(254,255,255); /* Old browsers */
+    background: -moz-linear-gradient(top,  rgba(254,255,255,1) 0%, rgba(221,241,249,1) 76%, rgba(160,216,239,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(254,255,255,1)), color-stop(76%,rgba(221,241,249,1)), color-stop(100%,rgba(160,216,239,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 76%,rgba(160,216,239,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 76%,rgba(160,216,239,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 76%,rgba(160,216,239,1) 100%); /* IE10+ */
+    background: linear-gradient(to bottom,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 76%,rgba(160,216,239,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#feffff', endColorstr='#a0d8ef',GradientType=0 ); /* IE6-9 */
+    clear:both;
+    color:#333333; 
+    font-family:Tahoma; 
+    font-size:12px;
+}
+
+h3{
+    clear: both;
+    font-size: 20px;
+    padding:0;
+    color: #000080;
+    font-family: Tahoma;
+    margin:5px;
+    margin-top: 10px;
+    text-align: center;
+    text-shadow: 2px 2px 3px #AFEEEE;
+}
+
+a{text-decoration: none;}
+
+a.ChucNang:link, a.ChucNang:active, a.ChucNang:visited{
+	
+	color: #708090;
+}
+
+a.ChucNang:hover{
+	color: #FF0000;
+	text-decoration: underline;
+}
+
+a.ChucNang img{
+	margin-right: 3px;
+}
+
+.Avatar {
+    width: 20%;
+    height: 100%; 
+    float: left;
+    text-align: center;
+}
+.Avatar img {
+    width: 140px;
+    margin-top: 5px;
+    margin-left: 10px;
+    padding: 2px;
+    background-color: #F1F1F1;
+}
+.Avatar table{
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    text-align: center;
+}
+.Avatar table tr td.Quyen{
+    color: #4ABDF4;
+    font-weight: bold;
+}
+.Avatar table tr td.taikhoan{
+    font-size: 11px;
+}
+.ThongTin, .ThongTinUpdate {
+    width: 70%;
+    float: left;
+    margin-bottom: 20px;
+}
+.ThongTinUpdate table{
+    width: 50%;
+}
+.ThongTin table{
+    width: 90%;
+}
+.ThongTin table tr:nth-child(even),
+.ThongTinUpdate table tr:nth-child(even){
+    background-color: #FDFCFB;
+}
+.ThongTin table tr td:first-child,
+.ThongTinUpdate table tr td:first-child{
+    font-weight: bold;
+    width: 110px;
+}
+.ThongTin table tr td:last-child,
+.ThongTinUpdate table tr td:last-child{
+    font-style: italic;
+}
+.TieuSu{
+    width: 95%;
+    margin: 0 auto;
+    clear: both;
+}
+
+.ThongBaoLoi{
+    text-align: center;
+}
+.ThongBaoLoi p{
+    color: #FF0000;
+}
+span.TenNDCT{
+    font-weight: bold;
+    color: #800000;
+}
+a.mail{
+    text-decoration: none;
+    color: #2F4F4F;
+}
+a.mail:hover{
+    text-decoration: none;
+    color: #0000CD;
+}
+
+#PhanTrang {
+	text-align         : center;
+	font-size          : 15px;
+	font-weight        : bold;
+	background         : #fffcbf;
+	color              : #000000;
+}
+
+.PhanTrang {
+	margin: 0;
+	padding: 0;
+	border-top: 2px solid #4ABDF4;
+	margin-bottom: 20px;
+    clear: both;
+}
+.PhanTrang div{
+	font-size: 13px;
+	width: 30px;
+	height: 20px;
+	text-align: center;
+	float: left;
+	font-weight: bold;
+	border: 1px solid #FFF;
+	border-top: 0;
+}
+.PhanTrang .First {
+	width: 60px;
+}
+.PhanTrang .CurrentPage {
+	background-color: #4ABDF4;
+	color: #FFFFFF;
+	border: 1px solid #4ABDF4;
+	border-top: 0;
+}
+.PhanTrang .SoTrang {
+	float: right;
+	width: 120px;
+	text-align: right;
+}
+.PhanTrang a {
+	text-decoration: none;
+}
+.PhanTrang a div:hover {
+	color: #4ABDF4;
+	border: 1px solid #4ABDF4;
+	border-top: 0;
+	background-color: #FFF;
+}
+
+.TuyChonPhanTrang {
+	width: 96%;
+	margin: 0 auto;
+}
+.TuyChonPhanTrang .CDPhanTrang, .TuyChonPhanTrang .CDPhanTrangS {
+	border: 0px;
+	margin: 0 auto;
+	width: 85%;
+}
+
+.TuyChonPhanTrang .CDPhanTrang input[type="number"]{
+	width: 126px;
+}
+
+.button_record {
+    -moz-box-shadow:inset 0px 1px 0px 0px #dcecfb;
+    -webkit-box-shadow:inset 0px 1px 0px 0px #dcecfb;
+    box-shadow:inset 0px 1px 0px 0px #dcecfb;
+    background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #bddbfa), color-stop(1, #80b5ea));
+    background:-moz-linear-gradient(top, #bddbfa 5%, #80b5ea 100%);
+    background:-webkit-linear-gradient(top, #bddbfa 5%, #80b5ea 100%);
+    background:-o-linear-gradient(top, #bddbfa 5%, #80b5ea 100%);
+    background:-ms-linear-gradient(top, #bddbfa 5%, #80b5ea 100%);
+    background:linear-gradient(to bottom, #bddbfa 5%, #80b5ea 100%);
+    filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#bddbfa', endColorstr='#80b5ea',GradientType=0);
+    background-color:#bddbfa;
+    -moz-border-radius:6px;
+    -webkit-border-radius:6px;
+    border-radius:6px;
+    border:1px solid #84bbf3;
+    display:inline-block;
+    cursor:pointer;
+    color:#ffffff;
+    font-family:Arial;
+    font-size:15px;
+    font-weight:bold;
+    padding:6px 10px;
+    text-decoration:none;
+    text-shadow:0px 1px 0px #528ecc;
+}
+.button_record:hover {
+    background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #80b5ea), color-stop(1, #bddbfa));
+    background:-moz-linear-gradient(top, #80b5ea 5%, #bddbfa 100%);
+    background:-webkit-linear-gradient(top, #80b5ea 5%, #bddbfa 100%);
+    background:-o-linear-gradient(top, #80b5ea 5%, #bddbfa 100%);
+    background:-ms-linear-gradient(top, #80b5ea 5%, #bddbfa 100%);
+    background:linear-gradient(to bottom, #80b5ea 5%, #bddbfa 100%);
+    filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#80b5ea', endColorstr='#bddbfa',GradientType=0);
+    background-color:#80b5ea;
+}
+.button_record:active {
+    position:relative;
+    top:1px;
+}  
+
+.tb_img_sieuam:hover{background-color:#5EBF60}
+.tb_img_sieuam{background-color:#36B5E7}

@@ -1,0 +1,69 @@
+/* leotableStyle1 */
+table.leotableStyle1 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif; color:#333; }
+table.leotableStyle1 tr { background-color:#fff; }
+table.leotableStyle1 th, table.leotableStyle1 td { vertical-align:middle; padding:3px 5px; border:1px solid #333; }
+table.leotableStyle1 tr:hover { background-color:#D8D8D8; color:#7D0095; }
+table.leotableStyle1 th { background-color:#333; color:#fff; font-weight:bold; }
+/* leotableStyle2 */
+table.leotableStyle2 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif; color:#333; }
+table.leotableStyle2 tr { background-color:#fff; }
+table.leotableStyle2 tr:hover { background-color:#D8D8D8; color:#7D0095; }
+table.leotableStyle2 th, table.leotableStyle2 td { vertical-align:middle; padding:3px 5px; border:1px solid #333; }
+table.leotableStyle2 th { background-color:#ccc; color:black; font-weight:bold; }
+/* leotableStyle3 */
+table.leotableStyle3 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif; color:#666; -webkit-box-shadow:0 1px 3px rgba(0,0,0,.5); -moz-box-shadow:0 1px 3px rgba(0,0,0,.5); box-shadow:0 1px 3px rgba(0,0,0,.5); }
+table.leotableStyle3 tr { background-color:#fafafa; }
+table.leotableStyle3 th, table.leotableStyle3 td { vertical-align:middle; padding:3px 5px; border:1px solid white; }
+table.leotableStyle3 tr:nth-child(even) { background-color:#f5f5f5; }
+table.leotableStyle3 tr:hover { background-color:#333; color: #fff; }
+table.leotableStyle3 tr:nth-child(even) hover { background-color:#333; color: #fff;}
+table.leotableStyle3 th { background-color:#ECE9D8; color:#000; font-weight:bold; }
+/* leotableStyle4 - Blue*/
+table.leotableStyle4 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif; color:#000; }
+table.leotableStyle4 tr { background:#fafafa; }
+table.leotableStyle4 th, table.leotableStyle4 td { vertical-align:middle; padding:3px 5px; border:1px solid #fff; }
+table.leotableStyle4 tr:nth-child(even) { background:#e6f5ff; }
+table.leotableStyle4 tr:hover { background-color:#33adff; color:#fff;}
+table.leotableStyle4 tr:nth-child(even) hover { background-color:#33adff; color:#fff;}
+table.leotableStyle4 th { background:#418AA4;color:#fff; font-weight:bold; }
+/* leotableStyle5 - Red */
+table.leotableStyle5 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif;color:#6F0A0A;}
+table.leotableStyle5 tr { background:#FFE5E5; }
+table.leotableStyle5 th, table.leotableStyle5 td { vertical-align:middle; padding:3px 5px; border:1px solid #fff; }
+table.leotableStyle5 tr:nth-child(even) { background:#f5f5f5; }
+table.leotableStyle5 tr:hover { background-color:#D88; color:#fff; }
+table.leotableStyle5 tr:nth-child(even) hover { background-color:#D88; color:#fff; }
+table.leotableStyle5 th { background:#A00F0F; color:#fff; font-weight:bold; }
+/* leotableStyle6 - Purple */
+table.leotableStyle6 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif; color:#7D0095; }
+table.leotableStyle6 tr { background:#D8D8D8; }
+table.leotableStyle6 th, table.leotableStyle6 td { vertical-align:middle; padding:3px 5px; border:1px solid #fff; }
+table.leotableStyle6 tr:nth-child(even) { background:#B09CB4; }
+table.leotableStyle6 tr:hover { background-color:#F5EDE3; color:#3366CC; }
+table.leotableStyle6 tr:nth-child(even) hover { background-color:#F5EDE3; color:#3366CC; }
+table.leotableStyle6 th { background:#9302B0; color:#fff; font-weight:bold; }
+/* leotableStyle7 - Blue2*/
+table.leotableStyle7 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif; color:#3366CC; }
+table.leotableStyle7 tr { background:#E1D4C1; }
+table.leotableStyle7 th, table.leotableStyle7 td { vertical-align:middle; padding:3px 5px; border:1px solid #fff; }
+table.leotableStyle7 td:nth-child(odd) { background:#F5EDE3; }
+table.leotableStyle7 tr:hover { background-color:#B09CB4; color:#7D0095; }
+table.leotableStyle7 tr:nth-child(even) hover { background-color:#B09CB4; color:#7D0095; }
+table.leotableStyle7 th { background:#104386; color:#fff; font-weight:bold; }
+/* leotableStyle8 - Yellow*/
+table.leotableStyle8 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif; color:#000; }
+table.leotableStyle8 tr { background:#f5f5f5; }
+table.leotableStyle8 th, table.leotableStyle8 td { vertical-align:middle; padding:3px 5px; border:1px solid #fff; }
+table.leotableStyle8 tr:nth-child(even) { background:#fafafa; }
+table.leotableStyle8 tr:hover { background-color:#418AA4; color:#fff; }
+table.leotableStyle8 tr:nth-child(even)hover { background-color:#418AA4; color:#fff; }
+table.leotableStyle8 th { background:#D80;color:#fff; font-weight:bold; }
+/* leotableStyle9 - Green*/
+table.leotableStyle9 { border-collapse:collapse; font:normal normal 10pt Verdana,Arial,Sans-Serif; color:#000; }
+table.leotableStyle9 tr { background:#f5f5f5; }
+table.leotableStyle9 th, table.leotableStyle9 td { vertical-align:middle; padding:3px 5px; border:1px solid #fff; }
+table.leotableStyle9 tr:nth-child(even) { background:#ddffcc; }
+table.leotableStyle9 tr:hover { background-color:#4ce600; color:#fff; }
+table.leotableStyle9 tr:nth-child(even)hover { background-color:#4ce600; color:#fff; }
+table.leotableStyle9 th { background:green;color:#fff; font-weight:bold; }
+

@@ -1,0 +1,14 @@
+# Local configuration and credentials
+/lp-config.php
+/.env
+/.env.*
+!/.env.example
+
+# Runtime logs and generated/uploaded data
+/log/**
+!/log/**/
+!/log/**/.gitkeep
+/QRimg/*
+!/QRimg/.gitkeep
+/frames/uploads/*
+!/frames/uploads/.gitkeep

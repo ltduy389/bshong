@@ -1,0 +1,15 @@
+.PhanTrang {
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid #4ABDF4;
+}
+input.ihidden{
+    background-color: transparent; 
+    color: black; 
+    border: 0px solid transparent;
+    text-align: left;
+    width: 100%;
+	padding: 0px;
+	margin: 0px;
+	height: 12px;
+}

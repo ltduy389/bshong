@@ -1,0 +1,596 @@
+@font-face { 
+    font-family: "Ubuntu"; 
+    src: url("../fonts/Ubuntu-R.ttf"); 
+}
+@font-face { 
+    font-family: "Code-128"; 
+    src: url("../fonts/Code-128.ttf"); 
+}
+@font-face { 
+    font-family: "Roboto"; 
+    src: url("../fonts/Roboto-Light.ttf"); 
+}
+@font-face { 
+    font-family: "Open Sans"; 
+    src: url("../fonts/OpenSans.ttf"); 
+}
+@font-face { 
+    font-family: "Noto Sans"; 
+    src: url("../fonts/NotoSans.ttf"); 
+}
+*{
+    margin:0px;
+    padding:0px;
+}
+body{
+	font-family: 'Open Sans', 'Noto Sans', Segoe UI, Arial, Tahoma, sans-serif;
+	font-size   : 14px;
+	margin      : 0;
+	height      : 100%;
+	padding     : 0;
+}
+
+#TrangWeb {
+	max-width              : 100%;
+    min-width              : 1024px;
+	margin             : 0 auto;
+	-webkit-box-shadow:0 0 10px rgba(0, 0, 0, 0.5);
+	-moz-box-shadow:0 0 10px rgba(0, 0, 0, 0.5);
+	box-shadow:0 0 10px rgba(0, 0, 0, 0.5);
+    background-color   :#FFFFFF;
+    margin             :0 auto;
+    padding            :0px 10px;
+}
+
+#Background9{
+	width     : 100%;
+	height    : 100%;
+	background: #FFFFFF url(../images/bg2.png) repeat-x fixed 0 0%;
+}
+
+#ThongTinCaNhan {
+	height: 22px;
+	margin-top: 2px;
+	margin-bottom: 2px;
+	padding-left: 10px;
+	padding-top: 4px;
+	border: 1px solid #3D6FA9;
+	border-radius: 5px;
+	-moz-border-radius : 5px;
+	-webkit-box-shadow:0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset;
+	-moz-box-shadow:0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset;
+	box-shadow:0 1px 4px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 0, 0, 0.1) inset;
+}
+
+#NoiDung {
+    width      : 100%;
+    background : #f1f1f1;
+    border-top : 5px solid #FFFFFF;
+}
+
+#NoiDung .BenTrai{
+    width: 17%;
+    float: left;
+}
+
+#NoiDung .BenPhai{
+    width: 82%;
+    float: right;
+    background-color:white;
+    background-position:initial initial;
+    background-repeat:initial initial;
+    border:1px solid #CCC;
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -ms-border-radius: 5px;
+    -o-border-radius: 5px;
+    box-shadow: 0 1px #FFFFFF inset, 0 1px 3px rgba(34, 25, 25, 0.4);
+    margin-bottom: 10px;
+}
+
+#NoiDung .BenPhai  h3{
+    padding: 2px 0 10px 20px;
+    color: #000080;
+    font-size:20px;
+    margin-top: 8px;
+    margin-bottom: 0;
+    text-shadow: -1px 0 #EEE8AA, 0 1px #EEE8AA, 1px 0 #EEE8AA, 0 -1px #EEE8AA;
+}
+
+#NoiDung .BenPhai .DSHT{
+	border: 1px solid #7BA0CD;
+	border-spacing: 0;
+}
+#NoiDung .BenPhai .DSHT td:hover {
+    cursor: pointer;
+}
+#NoiDung .BenPhai .DSHT td{
+	padding-left: 3px;
+}
+#NoiDung .BenPhai .DSHT td, #NoiDung .BenPhai .DSHT th{
+	border-right: 1px solid #7BA0CD;
+	border-bottom: 1px solid #7BA0CD;
+}
+#NoiDung .BenPhai .DSHT tr td:last-child, #NoiDung .BenPhai .DSHT th:last-child{
+	border-right: none;
+	border-bottom: 1px solid #7BA0CD;
+}
+#NoiDung .BenPhai .DSHT tr:nth-child(2n){
+	background-color: #F0F8FF;
+}
+#NoiDung .BenPhai .DSHT tr:nth-child(2n + 1){
+	background-color: #FFFFFF;
+    
+}
+#NoiDung .BenPhai .DSHT th{
+	color: #FFF;
+	background-color: #4F81BD;
+	border-right: 1px solid #FFF;
+	border-top: 1px solid #FFFFFF;
+}
+#NoiDung .BenPhai .DSHT tr:hover {
+	background-color: #D3DFEE;
+}
+
+#PhanCuoi {
+    text-align: center;
+    width:100%;
+    height:55px;
+    margin-top: 1px;
+    padding-top: 7px;
+    border-top: 2px solid #37B8EB;
+    clear:both;
+    color:#333333; 
+    font-family:Tahoma; 
+    font-size:12px;
+}
+#ThongTinND {
+	height          : 28px;
+	background-color: #FFFFFF;
+	color           : #75269B;
+	padding-bottom	:1px;
+}
+
+#ThongTinND .HomeAndView {
+	float: left;
+	vertical-align: middle;
+	height: 100%;
+	font-weight: bold;
+}
+
+#ThongTinND .HomeAndView a {
+	float         : left;
+	vertical-align: middle;
+	padding-top   : 2px;
+	padding-bottom: 2px;
+	margin        : 1px;
+	padding-left  : 15px;
+	padding-right : 15px;
+	color         : #1E90FF;
+	border        : 1px solid #1E90FF;
+	border-radius : 15px;
+	text-decoration: none;
+}
+#ThongTinND .HomeAndView a:hover {
+	background-color: #1E90FF;
+	color: #FFF;
+	text-shadow: #000 0.1em 0.1em 0.2em;
+}
+
+/*=============================================VERTRICAL MENU===============================================*/
+.MenuAdVer {
+	width: 100%;
+	border: 1px solid #DDDDDD;
+	margin-bottom: 10px;
+}
+.MenuAdVer .MVTitle{
+	width: 100%;
+	background-color: #00008B;
+	font-weight: bold;
+	text-align: center;
+	color: #FFFFFF;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	cursor: pointer;
+	text-shadow: #000 0.1em 0.1em 0.2em;
+}
+.MenuAdVer .Content, .MenuAdVer .Content ul, .MenuAdVer .Content ul li{
+	width: 99%;
+	padding: 0;
+	margin: 0 auto;
+}
+.MenuAdVer .Content ul {
+	border-bottom: 2px solid #DDDDDD;
+	padding-bottom: 2px;
+	margin-top: 2px;
+	text-align: center;
+}
+.MenuAdVer .Content ul:last-child {
+	border-bottom: none;
+}
+.MenuAdVer .Content ul li{
+	width: 95%;
+	padding-left: 3%;
+	list-style-type: none;
+	padding-bottom: 3px;
+	padding-top: 3px;
+	background-color: #F5F5F5;
+	margin-bottom: 2px;
+	text-align: left;
+}
+.MenuAdVer .Content ul li:hover{
+	background-color: #D3DFEE;
+}
+.MenuAdVer .Content ul li a{
+	text-decoration: none;
+	color: #000080;
+}
+.MenuAdVer .Content ul li a:hover{
+	color: #FF0000;
+}
+.icon_menu_vertical {
+	float: left;
+}
+
+.NoiDungHome {
+	width: 100%;
+	height: 100%;
+}
+
+input[type=password],input[type=text],input[type=file],textarea,select
+{
+    border:1px solid #A9A9A9;
+	color: #00008B;
+}
+
+input[type=password]:focus,input[type=text]:focus,input[type=file]:focus,textarea:focus
+{
+    border:1px solid #66AFE9;
+	box-shadow:0px 0px 5px #D3E4F2; /*CSS3 shadow: 30px blurred shadow all around image*/ 
+	-webkit-box-shadow:0px 0px 5px #D3E4F2; /*Safari shadow version*/ 
+	-moz-box-shadow:0px 0px 5px #D3E4F2; /*Mozilla shadow version*/ 
+}
+
+input.error, select.error, textarea.error{
+	border: 1px solid #C6807B;
+	background: #FFFCF9;
+}
+
+.thongbao{
+    margin-bottom:5px; 
+}
+.error {
+	color: red; 
+	font-size: 14px; 
+	font-family: Times New Roman;
+	font-style: italic;
+}
+.success  {
+	color: #006600; 
+	font-size: 14px; 
+	font-family: Times New Roman;
+	font-style: italic;
+}
+
+a.lienket:link, a.lienket:active, a.lienket:visited{
+	text-decoration: none;
+	color: #0000CD;
+}
+
+a.lienket:hover{
+	text-decoration: underline;
+	color: #FF0000;
+}
+
+a.lienketchitiet:link, a.lienketchitiet:active, a.lienketchitiet:visited{
+	text-decoration: none;
+	color: #000000;
+}
+
+a.lienketchitiet:hover{
+	color: #FF0000;
+}
+
+a.lienketchuyenquyen:link, a.lienketchuyenquyen:active, a.lienketchuyenquyen:visited{
+	text-decoration: none;
+	color: #000000;
+}
+
+a.lienketchuyenquyen:hover{
+	color: #FF0000;
+}
+
+#PhanTrang {
+	text-align         : center;
+	font-size          : 15px;
+	font-weight        : bold;
+	background         : #fffcbf;
+	color              : #000000;
+}
+
+.PhanTrang {
+	margin: 0;
+	padding: 0;
+	border-top: 2px solid #4ABDF4;
+	margin-bottom: 70px;
+}
+.PhanTrang div{
+	font-size: 13px;
+	width: 30px;
+	height: 20px;
+	text-align: center;
+	float: left;
+	font-weight: bold;
+	border: 1px solid #FFF;
+	border-top: 0;
+}
+.PhanTrang .First {
+	width: 60px;
+}
+.PhanTrang .CurrentPage {
+	background-color: #4ABDF4;
+	color: #FFFFFF;
+	border: 1px solid #4ABDF4;
+	border-top: 0;
+}
+.PhanTrang .SoTrang {
+	float: right;
+	width: 120px;
+	text-align: right;
+}
+.PhanTrang a {
+	text-decoration: none;
+}
+.PhanTrang a div:hover {
+	color: #4ABDF4;
+	border: 1px solid #4ABDF4;
+	border-top: 0;
+	background-color: #FFF;
+}
+
+.TuyChonPhanTrang {
+	width: 96%;
+	margin: 0 auto;
+}
+.TuyChonPhanTrang .CDPhanTrang, .TuyChonPhanTrang .CDPhanTrangS {
+	border: 0px;
+	margin: 0 auto;
+	width: 85%;
+}
+
+.TuyChonPhanTrang .CDPhanTrang input[type="number"]{
+	width: 126px;
+}
+
+table.tooltip{
+	font-size: 13px;
+	text-align:justify;
+}
+td.TenND{
+	font-weight: bold;
+	color: #0000CD;
+}
+
+.Avatar {
+	width: 20%;
+	height: 100%;
+	float: left;
+	text-align: center;
+}
+.Avatar img {
+    width: 140px;
+    margin-top: 5px;
+    margin-left: 10px;
+    padding: 2px;
+    
+}
+.Avatar img:hover {
+	cursor: pointer;
+}
+.Avatar table{
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	text-align: center;
+}
+.Avatar table tr td.Quyen{
+    color: #4ABDF4;
+    font-weight: bold;
+}
+.Avatar table tr td.taikhoan{
+    font-size: 11px;
+}
+.ThongTin {
+	width: 79%;
+	height: 100%;
+	float: right;
+}
+.ThongTin table{
+	width: 100%;
+}
+.ThongTin table tr:nth-child(even){
+	background-color: #FDFCFB;
+}
+.ThongTin table tr td:first-child{
+	font-weight: bold;
+	width: 110px;
+}
+.ThongTin table tr td:last-child{
+	font-family: Times New Roman;
+	font-style: italic;
+	font-size: 15px;
+}
+table.TieuSu{
+	font-style: normal;
+	font-weight: normal;
+	font-family: 'Open Sans';
+    width: 98%;
+    margin: 0 auto;
+}
+.ThongBaoLoi{
+	text-align: center;
+}
+.ThongBaoLoi p{
+	color: #FF0000;
+}
+span.TenNDCT{
+	font-weight: bold;
+	color: #800000;
+}
+a.mail{
+	text-decoration: none;
+	color: #2F4F4F;
+}
+a.mail:hover{
+	text-decoration: none;
+	color: #0000CD;
+}
+
+#formThem, #formSua{
+    border: 1px solid #2684AF;
+    border-top: 4px solid #2684AF;
+    border-right: 2px solid #2684AF;
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -ms-border-radius: 5px;
+    -o-border-radius: 5px;
+    width: 700px;
+    margin: 0 auto;
+    margin-bottom: 10px;
+    padding-top: 5px;
+}
+
+#formThem input[type=text], input[type=file], textarea, select{
+    width: 99%;
+    font-family: 'Open Sans', 'Noto Sans', Segoe UI, Arial, Tahoma, sans-serif; font-size   : 14px;
+}
+
+#formThem textarea{
+    width: 98%;
+}
+
+#formThem form table{
+    width: 95%;
+    margin: auto;
+} 
+.loading, .frmdialog{
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0; 
+    width: 100%;
+    height: 100%;
+    display: none; 
+    text-align: center;
+    vertical-align: middle;
+    background-color: rgba(74, 90, 0, 0.47);   
+    position: fixed;
+    margin: 0;
+    padding: 0; 
+    
+    z-index: 101;
+    display: none;
+}
+.loading table{
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    vertical-align: middle;
+    text-align: center; 
+}
+.loading img{
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+}
+
+#formTimKiem{
+    width: 95%;    
+    border: 1px solid #2684AF;
+    border-top: 4px solid #2684AF;
+    border-right: 2px solid #2684AF;
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -ms-border-radius: 5px;
+    -o-border-radius: 5px;
+    margin: 0px auto;
+    margin-bottom: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+}
+
+#formTimKiem input[type=search]{
+    width: 91%;
+    padding-left: 5px;
+}
+
+#thongtin table th{
+    text-align: left;
+}
+.tieude{
+    font-size: 12pt;
+    color: #136fd8;
+    text-shadow:             0px 0px 0px #e8e8e8, 0px 0px 0px #e8e8e8, 5px 5px 5px #e8e8e8;
+    -moz-text-shadow:        0px 0px 0px #e8e8e8, 0px 0px 0px #e8e8e8, 5px 5px 5px #e8e8e8;
+    -webkit-text-shadow:     0px 0px 0px #e8e8e8, 0px 0px 0px #e8e8e8, 5px 5px 5px #e8e8e8;
+    webkit-text-stroke-width: 1.5px;
+    -webkit-text-stroke-color: #136fd8;
+    padding-bottom: 10px;
+}
+.tieude span{
+    font-size: 22pt;
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: #136fd8; 
+}
+.frmdialog table{
+    width: 100%;
+    height: 100%;
+    margin: 0 auto; 
+}
+ 
+.frmdialog table.form_show{
+    border-collapse: collapse;
+    text-align: left;
+    background-color: #F2F5F7;
+    opacity: 10;
+    filter: alpha(opacity=10);
+    -moz-opacity: 1;
+    border: 2px solid #2788B4;
+    -webkit-box-shadow: 15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+    -moz-box-shadow:    15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+    box-shadow:         15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+}
+
+.frmdialog .frmdialog_footer{
+    padding: 5px 5px;
+    text-align: right;
+    background-color: #D7EBF9;
+}
+
+table.form_show tr th{
+    background-color: #2788B4;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 13pt;
+    color: #fff;
+    
+}
+
+table.form_show tr th input{
+    background-color: #2788B4;
+    border: #2788B4 1px solid;
+    color: #fff;
+    font-weight: bold;
+}
+table.form_show tr th input:hover{ 
+    color: #FCE7E3;
+    border: #FCE7E3 1px solid; 
+}
+
+table.form_show tr td{ 
+    padding-left: 10px; 
+}

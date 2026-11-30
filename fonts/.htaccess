@@ -1,0 +1,13 @@
+Options +FollowSymLinks
+RewriteEngine On
+RewriteBase /
+
+#Tắt liệt kê nội dung thư mục
+Options All -Indexes
+
+#Bảo vệ file .htaccess
+<files .htaccess>
+	order allow,deny
+	deny from all
+</files>
+

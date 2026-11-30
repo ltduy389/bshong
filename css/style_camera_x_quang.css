@@ -1,0 +1,215 @@
+
+#over {
+    /*display: none;
+    background: #F2F2F2;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+    z-index: 999;*/
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0; 
+    width: 100%;
+    height: 100%;
+    display: none; 
+    text-align: center;
+    vertical-align: middle;
+    background-color: rgba(115, 255, 255, 0.1);   
+    position: fixed;
+    margin: 0;
+    padding: 0; 
+    z-index: 101;
+}
+
+#Camera_SieuAm
+{
+    width: 100%; height: 630px; border-radius: 5px;
+    float: left;
+  
+    background-color: #62BBE9;
+    background: -moz-linear-gradient(bottom, #62BBE9 30%, #d8ebf9 70%);
+    background: -o-linear-gradient(bottom, #62BBE9 30%, #d8ebf9 70%);
+    background: -ms-linear-gradient(bottom,#62BBE9 30%, #d8ebf9 70%);
+    background: -webkit-gradient(linear,left bottom,left top,color-stop(0.3, #62BBE9),color-stop(0.7, #d8ebf9));
+
+}
+
+
+
+#Camera_swf
+{
+  width: 50%; height: 600px; border-radius: 5px;  
+  float: left;
+  margin-left: 5px;
+  margin-top: 5px;
+}
+
+#div_botton_anh
+{
+    width: px;
+    height: 55px;
+    
+}
+
+.nut_chup_xu_style
+{
+    color: white;
+    background: red;
+    border: none;
+	width:100px;
+	margin-left:20px;
+    border-radius: 5px;
+    height: 50px;
+    
+}
+
+.nut_chup_xu_style:hover
+{
+    color: white;
+    background: #ff0000;
+    border: none;
+    border-left: 1px white solid;
+    border-top: 1px white solid;
+    border-radius: 5px;
+    box-shadow:  0px 2px 2px 2px #c3c6c8;
+    cursor: pointer;
+}
+
+.camera_config_style
+{
+    color: white;
+    background: red;
+    border: none;
+    border: 1px white solid;
+    box-shadow: 0px 5px 5px #c3c6c8;
+    border-radius: 5px;
+    height: 39px;
+    width: 49px;
+    background: url('../images/config_icon.png') no-repeat;
+ 
+    
+   
+}
+
+.camera_config_style:hover
+{
+    color: white;
+    
+    border: none;
+    border: 2px white solid ;
+    box-shadow: 0px 5px 5px #c3c6c8;
+    border-radius: 5px;
+    background: url('../images/config_icon_hover.png') no-repeat;
+    cursor: pointer;
+  
+}
+
+#webcam
+{
+    margin: auto;
+    float: left;
+    margin-left: 5px;
+    width: 98%;
+    height: 98%;
+}
+
+#div_luu_anh
+{
+    float: right;
+    width: 20%;
+    height: 620px;
+    background:  #d8ebf9;
+    border-radius: 5px;  
+    margin-left: 5px;
+    margin-top: 5px;
+    border: 1px #c3c6c8 solid;
+
+        
+}
+
+#ds_anh
+{
+    width: 100%;
+    float: left;
+    height: 500px;
+    border-bottom: 1px #c3c6c8 solid;
+    background: white;
+	overflow-x:auto;
+}
+
+#grid_anh
+{
+    width: 400px;
+    float: right;
+    height: 240px;
+  
+}
+#botton_save
+{   float: left;
+    width: 150px;
+    height: 100px;
+    
+}
+
+#bang_chua_ds
+{
+    width: 20%;
+    float: right;
+	margin-right:80px;
+	margin-left:50px;
+	margin-top:20px;
+	margin-bottom:20px;
+    
+}
+
+
+#tieude_anh
+{
+  float: left;
+  width: 100%;
+  height: 41px;
+  border-top-left-radius:  5px;
+  border-top-right-radius:  5px;  
+  background: url('../images/bg_tieude_ds_anh.png') repeat-x;
+  color: white;
+
+}
+
+.vns{
+	border:1px #666666 solid;
+	border-spacing: 0;
+	} 
+.vns th {
+	border-right: 1px #666666 solid;
+	border-bottom: 1px #666666 solid;
+	
+}
+.vns td {
+	border-right: 1px #666666 solid;
+	border-bottom: 1px #666666 solid;
+	
+	} 
+.vns td:last-child {
+	border-right: none;
+	border-bottom: 1px #666666 solid;
+	
+	}
+.vns th:last-child {
+	border-right: none;
+	border-bottom: 1px #666666 solid;
+	
+	} 
+.vns tr:last-child td{
+	
+	border-bottom: none;
+	
+	}
+    
+  
+  
+  #xem_anh {float: left; margin-left:5px; }
+  #xem_anh:hover { cursor: pointer; color: red; }

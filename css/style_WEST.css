@@ -1,0 +1,176 @@
+@font-face { 
+    font-family: "Open Sans"; 
+    src: url("../fonts/OpenSans.ttf"); 
+}
+.loading, .frmdialog{
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0; 
+    width: 100%;
+    height: 100%;
+    display: none; 
+    text-align: center;
+    vertical-align: middle;
+    background-color: rgba(74, 90, 0, 0.47);   
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    z-index: 101;
+    display: none;
+}
+.frmdialog table{
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;     
+} 
+.frmdialog table.Module{
+    border-collapse: collapse;
+    text-align: left;
+    background-color: #F2F5F7;
+    opacity: 10;
+    filter: alpha(opacity=10);
+    -moz-opacity: 1;
+    border: 2px solid #2788B4;
+    -webkit-box-shadow: 15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+    -moz-box-shadow:    15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+    box-shadow:         15px 15px 20px 1px rgba(50, 50, 50, 0.56);
+}
+.frmdialog_body .frmdialog_footer{
+    padding: 5px;
+    text-align: right;
+    background-color: #D7EBF9;
+}
+.frmdialog_body{
+    width: 100%;
+    margin: 0 auto;
+    border: 2px solid #2788B4;
+    background-color: #F2F5F7;
+    /*border-radius: 5px;*/
+}
+.frmdialog_body table{  
+    padding: 3px;
+}
+.frmdialog_body .frmdialog_body_2{
+    text-align: left;    
+}
+.frmdialog_body input[type=text], .frmdialog_body textarea{
+    padding: 2px;    
+}
+.frmdialog_body_2 table { width: 99%; margin: 0 auto; }                                                                                                                
+.frmdialog_body_2 table tr:hover,.DS tr:hover{
+    /*background-color: #D3DFEE;*/
+}
+.frmdialog_body .frmdialog_body_2 table td input, .frmdialog_body .frmdialog_body_2 table td textarea{ width: 98%; }
+.frmdialog_body .frmdialog_body_2 table td { padding: 2px; }
+.frmdialog_body .frmdialog_title{
+    background-color: #2788B4;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 13pt;
+    color: #fff;
+    width: 100%;
+    font-weight: bold;
+    text-shadow: #000 0.1em 0.1em 0.2em;
+}
+.frmdialog_body .frmdialog_title input{
+    background: #CC0000;
+    color: #fff;
+    font-weight: bold;
+    border: #CC0000 1px solid;
+    margin-right: 2px;
+    margin-top: -2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-top: none;    
+}
+.frmdialog_body .frmdialog_title input:hover{ 
+    /*color: #FCE7E3;
+    border: #FCE7E3 1px solid;*/
+    color: #FFF;
+    background: #F00;
+    border: #F00 1px solid;
+    /*border-radius: 5px;*/
+}
+
+table.Module tr th{
+    background-color: #2788B4;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 13pt;
+    color: #fff;
+    
+}
+table.Module tr th input{
+    background-color: #2788B4;
+    border: #2788B4 1px solid;
+    color: #fff;
+    font-weight: bold;
+}
+table.Module tr th input:hover{ 
+    color: #FCE7E3;
+    border: #FCE7E3 1px solid; 
+}
+table.Module tr td{ 
+    padding-left: 10px; 
+}
+label.select {
+    position: relative;
+    display: inline-block;
+}
+.select option{
+    padding-left: 3px;
+}
+#NoiDung .DSHT_FULL {
+    color:#333333;
+    border-width: 1px;
+    border-color: #7BA0CD;
+    border-collapse: collapse;
+	width: 100%;
+}
+#NoiDung .DSHT_FULL th {
+    border-width: 1px;
+    padding: 4px;
+    color: #fff;
+    border-style: solid;
+    border-color: #7BA0CD;
+    background-color: #c3dde0;
+}
+#NoiDung .DSHT_FULL td {
+    border-width: 1px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-style: solid;
+    border-color: #7BA0CD;
+}
+#NoiDung .DSHT_FULL{
+    border: 1px solid #7BA0CD;
+    border-spacing: 0;    
+}
+#NoiDung .DSHT_FULL td:hover, td label:hover {
+    cursor: pointer;
+}
+#NoiDung .DSHT_FULL th{
+    
+}
+#NoiDung .DSHT_FULL td, #NoiDung .DSHT_FULL th, .DS th, .DS td{
+    border-right: 1px solid #7BA0CD;
+    border-bottom: 1px solid #7BA0CD;
+}
+#NoiDung .DSHT_FULL tr td:last-child, #NoiDung .DSHT_FULL th:last-child, .DS tr td:last-child,.DS th:last-child{
+    border-right: none;
+    border-bottom: 1px solid #7BA0CD;
+}
+#NoiDung .DSHT_FULL tr:nth-child(2n + 1){
+    background-color: #F0F8FF;
+}
+#NoiDung .DSHT_FULL tr:nth-child(2n){
+    background-color: #ffffff;
+}
+#NoiDung .DSHT_FULL th, .DS th{
+    color: #FFF;
+    background-color: #7BA0CD;
+}
+#NoiDung .DSHT_FULL tr:hover,.DS tr:hover{
+    background-color: #c3dde0;
+}

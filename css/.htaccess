@@ -1,0 +1,8 @@
+<files .htaccess>
+	order allow,deny
+	deny from all
+</files>
+
+Options All -Indexes
+
+DirectoryIndex index.php index.htm index.html
