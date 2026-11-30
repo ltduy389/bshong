@@ -1,26 +1,16 @@
 <?php
-	/**
-	 * File được tạo bởi Võ Văn Tây - DEV
-	 * Email: vvantay.leopard@gmail.com
-	 * Công ty Cổ phần LeoPard
-	 * Website: leopardjsc.com
-	 * Date created: 10/23/2019 9:56:31 PM
-	 */ 
-
-	spl_autoload_register(function ($TenLop) {
-		$file = '../classes/' . $TenLop. '.php';
-		if (is_readable($file)){
-			require_once($file);
-		}else
-			trigger_error("The class '" . $TenLop . "' or the file '" . $TenLop . "' failed to spl_autoload ");
-	});
-	include("../function.php");
-
-	$sql = ' SELECT * FROM pk_phieukhamphusan_mau WHERE 1';
-	$service = new dataservice();
-	$data = $service->ExecuteQuery($sql);
-	echo "<option Value=''>Chọn mẫu</option>";
-	for($i=0;$i<count($data);$i++){
-		echo "<option Value='".$data[$i]['mahs']."'>".$data[$i]['tenmau']."</option>";
-	}
-?>
+if (!isset($_SESSION)) session_start();
+require_once dirname(__DIR__) . '/classes/pk_namkhoa.php';
+header('Content-Type: text/html; charset=utf-8');
+echo '<option value="">Chọn mẫu</option>';
+try {
+    if (!pk_namkhoa::dangNhap()) { http_response_code(403); exit; }
+    $service = new pk_namkhoa();
+    $loai = isset($_POST['_loai']) ? $_POST['_loai'] : '';
+    foreach ($service->danhSachMau($loai) as $row) {
+        echo '<option value="' . htmlspecialchars($row['mahs'], ENT_QUOTES, 'UTF-8') . '">' .
+            htmlspecialchars($row['tenmau'], ENT_QUOTES, 'UTF-8') . '</option>';
+    }
+} catch (Exception $e) {
+    http_response_code(500);
+}

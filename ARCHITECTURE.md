@@ -262,7 +262,8 @@ Khóa `id` mà model sử dụng có thể khác PRIMARY KEY thực tế, ví d�
 | Kê đơn | Nội dung trong `fr_khambenh.php`, `dsDonThuoc.php`, `fr_kedonthuoc.php` | `donthuoc_capnhat.php`, các action xóa [Zend], lớp `donthuoc`. |
 | Đơn thuốc mẫu | `fr_donthuoc_mau.php` [Zend], `fr_donthuoc_mau_themmoi.php`, các danh sách mẫu [Zend] | `donthuoc_mau*`, `donthuocmau_json.php`, lớp `donthuoc_mau`, `donthuoc_mau_chitiet`. |
 | Dịch vụ và tiền phát sinh | `fr_dmdichvu.php`, `dsDichVu.php`, `dsDichVuChon.php`, nội dung trong `fr_khambenh.php` | `dmdichvu_*`, `dichvu_*`, model `pkDmdichvu`, `pkDichvu`. |
-| Khám thai/phụ khoa | `fr_phieukhamthai.php`, các form trong `fr_khambenh.php` | `hoso_capnhat_phieukham.php`, `hoso_capnhat_phieukham_mau.php`, `loaphieukham_chitiet.php`, model phiếu phụ sản. |
+| Khám thai/phụ khoa/hiếm muộn | `fr_phieukhamthai.php`, các form trong `fr_khambenh.php` | `hoso_capnhat_phieukham.php`, `hoso_capnhat_phieukham_mau.php`, `loaphieukham_chitiet.php`, model phiếu phụ sản. |
+| Khám nam khoa | `fr_phieukhamnamkhoa.php`, tab trong `fr_kedonthuoc.php`, `js/phieukham_namkhoa.js` | Hai action phiếu hiện có chuyển nhánh `khamnamkhoa` tới `actions/phieukham_namkhoa.php`; lớp `pk_namkhoa`, bản in `phieukhamnamkhoa_Inketqua_leo.php`. |
 | Mẫu phiếu khám | Form mẫu trong `fr_khambenh.php` | `Laydsmau.php`, `Laylistmau.php`, `phieukham_mau_json.php`, `xoaformmau.php`. |
 | Siêu âm | `fr_sieuam.php`, `dsLichSuSieuAm.php`, `fr_lichsusieuam.php` | `pk_sieuam_capnhat.php`, `pk_phieusieuam_*`, lớp `pk_sieuam`. |
 | Nội soi | `fr_noisoi.php`, `dsLichSuNoiSoi.php`, `fr_lichsunoisoi.php` | `pk_noisoi_capnhat.php`, `pk_phieunoisoi_*`, lớp `pk_noisoi`. |
@@ -287,6 +288,26 @@ Các đường dẫn màn hình trong bảng trên nằm dưới `frames/`; các
 6. Khi cập nhật hồ sơ, action còn cập nhật bệnh sử, tiền sử, dị ứng và hồ sơ gần nhất trên `pk_benhnhan`, tìm bằng `id`.
 
 Việc cập nhật hồ sơ và cập nhật bệnh nhân là các thao tác riêng trong source đọc được; không thấy một transaction bao cả chuỗi trong action này. Không giả định các bước luôn thành công đồng thời.
+
+Phiếu khám thai, phụ khoa và hiếm muộn dùng chung form `frames/fr_phieukhamthai.php` và action `actions/hoso_capnhat_phieukham.php`. Cột `pk_phieukhamphusan.loai` phân biệt `khamthai`, `khamphu`, `khamhiemmuon`; khóa `mahs` vẫn giữ một phiếu chuyên biệt cho mỗi hồ sơ. Các tab dùng chung dữ liệu đang nhập; lưu ở tab khác sẽ cập nhật loại phiếu của hồ sơ đó. Bảng mẫu `pk_phieukhamphusan_mau` được tái sử dụng cho cả ba loại, mẫu mới lưu loại của tab khám đang chọn; lấy mẫu không thay đổi tab hiện tại và vẫn dùng được mẫu cũ có `loai = thai`.
+
+Luồng lưu phiếu chờ `hoso_capnhat.php` thành công rồi lưu nội dung phiếu; chỉ mở bản in sau khi action phiếu trả `true`. Lịch sử mở đúng tab theo loại phiếu đã lưu và hỗ trợ sửa/in lại hiếm muộn qua `frames/phieukhamhiemmuon_Inketqua_leo.php`. Mẫu in này sao chép bố cục phụ khoa, đổi tiêu đề thành **PHIẾU KHÁM HIẾM MUỘN** và chỉ đọc phiếu có `loai = khamhiemmuon`. Thay đổi này không cần DDL vì tái sử dụng các cột hiện có.
+
+**Nam khoa (`loai = khamnamkhoa`)** dùng cùng bảng nhưng có form riêng, gồm tám ô Trái/Phải và các vùng văn bản, mã ICD, hướng xử trí. Các trường lý do khám, bệnh sử, sinh hiệu, chẩn đoán, lời dặn, ngày khám dùng vùng nhập chung phía trên. `benhsu_namkhoa` lưu bệnh sử riêng tại thời điểm khám, không lấy bệnh sử hiện tại từ bệnh nhân khi in lại.
+
+- Trước khi dùng, chạy thủ công [20261130_001_them_cot_phieu_kham_nam_khoa.sql](scripts/sql/20261130_001_them_cot_phieu_kham_nam_khoa.sql) trong phpMyAdmin rồi triển khai/tải lại code. Script chỉ bổ sung 13 cột nullable còn thiếu; không đổi khóa, không tự chạy trong PHP. Đã đối chiếu metadata cục bộ MariaDB 12.3.2, **chưa áp dụng trên database ứng dụng**.
+- `pk_namkhoa` dùng PDO theo `SystemConfig`, prepared statements và khóa `mahs` thật; không thay khóa `id` của model Eloquent dùng bởi luồng cũ. Nhánh lưu nam khoa kiểm tra session `manguoidung_pkdk`, mã hồ sơ, bệnh nhân, độ dài/kiểu dữ liệu và danh sách trường được ghi. Trong một transaction InnoDB, khóa hồ sơ và phiếu, chặn mọi phiếu đã có loại khác, rồi ghi phiếu và cập nhật hồ sơ. Ghi cả chuỗi rỗng để xóa nội dung tùy chọn. Không gọi action lưu hồ sơ cũ trước khi kiểm tra xung đột. Phiếu cũ và hồ sơ được giữ nguyên nếu xung đột; lỗi ghi cũng rollback cả hai phần.
+- Nhánh `_loai = khamnamkhoa` của action lưu/đọc trả `{ok, ...}` dạng JSON; phản hồi lưu của thai/phụ khoa/hiếm muộn vẫn là text `true`/`ERROR_*`. Action đọc chi tiết hiện dùng prepared statements, yêu cầu session PKDK, giữ object dữ liệu và ngày `dd/mm/yyyy` cho caller cũ; không có dữ liệu hoặc lỗi trả `[]`. Khi tải nam khoa qua action đọc chung, `benhsu` trong JSON được gán từ `benhsu_namkhoa`.
+- Tab nam khoa kiểm tra loại phiếu, hiển thị thông báo xung đột và khóa nút lưu khi đã có phiếu khác. Nút **In phiếu nam khoa** ở nhóm thao tác màn hình khám chỉ hiện sau khi lưu/nạp phiếu nam khoa; lịch sử có tab, icon in (`printv2.png`) và chỉnh sửa (`compose.png`) giống các tab khác khi loại phiếu là nam khoa. Bản xem trước `in=0` ẩn toolbar in bên trong iframe để tránh lặp thao tác. Lưu/in dùng mã hồ sơ đã gửi trong request.
+- **Mẫu nam khoa:** dòng **Form Mẫu**, nút lưu mẫu (+) và quản lý mẫu hiện trong cả tab Nam khoa. Chạy thêm [20261130_002_them_cot_mau_phieu_kham_nam_khoa.sql](scripts/sql/20261130_002_them_cot_mau_phieu_kham_nam_khoa.sql) để thêm 13 cột nullable vào `pk_phieukhamphusan_mau` (đã đối chiếu metadata MariaDB 12.3.2; agent chưa chạy trên database ứng dụng). SQL 001 dùng cho phiếu khám thật, SQL 002 dùng cho bảng mẫu; áp dụng các script còn thiếu theo thứ tự 001 rồi 002.
+- Mẫu mới lưu `loai = khamnamkhoa`, mã riêng `MNK` + 24 ký tự hex trong cột `mahs VARCHAR(50)` của bảng mẫu. Không dùng mã hồ sơ bệnh nhân làm khóa mẫu. `hoso_capnhat_phieukham_mau.php` chuyển nhánh nam khoa tới helper JSON; `pk_namkhoa::luuMau()` nhận danh sách trường cho phép, lưu đủ Trái/Phải, bệnh sử, xét nghiệm, ICD, hướng xử trí, lý do khám, chẩn đoán, lời dặn và sinh hiệu. Mẫu không lưu ngày khám, ngày tái khám hoặc mã bác sĩ của hồ sơ.
+- `Laydsmau.php`/`Laylistmau.php` lọc mẫu nam khoa riêng khi `_loai = khamnamkhoa`; các tab cũ vẫn dùng chung nhóm mẫu còn lại, kể cả `loai = thai` cũ và NULL. Đổi nhóm khám sẽ tải lại danh sách. Tên mẫu được escape trong HTML và lời gọi xóa; truy vấn danh sách/tìm kiếm/đọc/xóa dùng prepared statements và session PKDK. Nhánh lấy mẫu nam khoa trả `{ok, data}`; nhánh cũ giữ object JSON. Xóa mẫu giữ phản hồi rỗng khi thành công, rồi cập nhật cả danh sách quản lý và dropdown.
+- Lấy mẫu nam khoa chỉ điền nội dung form, không ghi database, không thay `mahs`, ngày khám/tái khám, bác sĩ hay trạng thái đã lưu của phiếu. Người dùng bấm **Lưu** hoặc **Lưu và in** để áp dụng vào hồ sơ; kiểm tra xung đột loại phiếu vẫn có hiệu lực. Tên mẫu rỗng, thiếu schema mẫu hoặc sai nhóm mẫu có thông báo tương ứng.
+- Bản in A4 đứng yêu cầu session, `mahs` hợp lệ và đúng loại trước khi render. JOIN theo `pk_hoso.mabn = pk_benhnhan.id`, phiếu theo `mahs`; mọi giá trị được escape và trường nhiều dòng được giữ xuống dòng. Bác sĩ lấy bằng `pk_hoso.mabs = pk_nguoidung.manguoidung`; chỉ dùng bác sĩ cấu hình khi mã phù hợp hoặc hồ sơ thiếu mã, nếu chưa ánh xạ được thì hiện mã bác sĩ đã lưu. Không dùng tên người đang đăng nhập để thay tên bác sĩ của hồ sơ cũ.
+- Bản in đã đối chiếu ảnh mẫu nam khoa người dùng cung cấp: thông tin cơ sở/logo cấu hình bên trái, mã hồ sơ và **IDBN** bên phải; IDBN lấy từ `pk_benhnhan.id` (alias `idbn`), nằm dưới mã hồ sơ để tra cứu bệnh nhân. Tiêu đề giữa; khám nam hai bên T/P không kẻ khung, mục xét nghiệm riêng, ICD bên phải chẩn đoán và phần ngày/ký tên phía phải. Không sao chép tên cơ sở, dữ liệu bệnh nhân hoặc chữ ký trên ảnh vào source/fixture. Logo lấy từ `pk_thongtinphongkham.icon` nếu cấu hình có ảnh phù hợp.
+- Chưa có URL tra cứu kết quả phù hợp trong cấu hình/source đọc được. QR ở mẫu cũ chỉ mã hóa ID bệnh nhân; bản in nam khoa không tạo QR.
+
+Kiểm thử độc lập: `python scripts/tests/namkhoa_integration.py` tạo MariaDB tạm trên cổng loopback riêng, dùng PHP 5.4 và fixture giả, không đọc `lp-config.php` thật. Kiểm tra SQL chạy lặp, nhập/sửa/xóa nội dung, bệnh sử theo hồ sơ, xung đột, rollback, session, binding, escape bản in và các tab trên Edge headless. PDF/ảnh fixture lưu ở `.runtime/namkhoa-validation/`. Điều này không thay thế kiểm thử phiên đăng nhập trên IIS với schema nam khoa đã được người triển khai áp dụng.
 
 ### 9.2. Đơn thuốc được chia bảng theo tháng
 
@@ -342,7 +363,7 @@ Các lớp ảnh có `XoaphieuSpam()` xóa phiếu `tinhtrang = 0` có `ngayinse
 
 ### 9.5. In và QR
 
-Các trang in dựng HTML bằng PHP rồi gọi plugin `.print()` của jQuery. Có mẫu đơn thuốc, chỉ định dịch vụ, siêu âm, nội soi, X-quang, khám thai và phụ khoa. Một số trang tạo QR PNG dưới `QRimg/` bằng `QRcode::png()`, với dữ liệu từ ID bệnh nhân ở luồng tương ứng.
+Các trang in dựng HTML bằng PHP rồi gọi plugin `.print()` của jQuery. Có mẫu đơn thuốc, chỉ định dịch vụ, siêu âm, nội soi, X-quang, khám thai, phụ khoa và hiếm muộn. Một số trang tạo QR PNG dưới `QRimg/` bằng `QRcode::png()`, với dữ liệu từ ID bệnh nhân ở luồng tương ứng.
 
 Không thấy một dịch vụ PDF tập trung trong phần nghiệp vụ đọc được. Thư viện TCPDF có trong công cụ phpMyAdmin đi kèm không chứng minh ứng dụng phòng khám dùng nó để xuất phiếu.
 
@@ -752,6 +773,7 @@ Với file Z, cột vai trò chỉ xác định theo tên và nơi gọi. Các l
 | [frames/fr_xquang.php](frames/fr_xquang.php) | R | Màn hình/form theo module trong tên file. | `pk_vungkhaosatxquang` |
 | [frames/ghifile.php](frames/ghifile.php) | R | Nhận POST ghi/xóa ảnh trong XML tạm. | — |
 | [frames/phieukhamphukhoai_Inketqua_leo.php](frames/phieukhamphukhoai_Inketqua_leo.php) | R | Trang in HTML; kiểm tra dữ liệu lớp, QR và plugin print tại file. | `pk_hoso`, `thongtinphongkham` |
+| [frames/phieukhamhiemmuon_Inketqua_leo.php](frames/phieukhamhiemmuon_Inketqua_leo.php) | R | Bản in theo mẫu phụ khoa, tiêu đề hiếm muộn; chỉ đọc phiếu `loai = khamhiemmuon`. | `pk_hoso`, `pkphieukhamphusan`, `thongtinphongkham` |
 | [frames/phieukhamthai_Inketqua_leo.php](frames/phieukhamthai_Inketqua_leo.php) | R | Trang in HTML; kiểm tra dữ liệu lớp, QR và plugin print tại file. | `pk_hoso`, `thongtinphongkham` |
 | [frames/phieunoisoi_Inketqua_leo.php](frames/phieunoisoi_Inketqua_leo.php) | R | Trang in HTML; kiểm tra dữ liệu lớp, QR và plugin print tại file. | `hashleo`, `pk_noisoi`, `thongtinphongkham` |
 | [frames/phieuxquang_Inketqua_leo.php](frames/phieuxquang_Inketqua_leo.php) | R | Trang in HTML; kiểm tra dữ liệu lớp, QR và plugin print tại file. | `hashleo`, `pk_xquang`, `thongtinphongkham` |

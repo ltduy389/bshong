@@ -1,4 +1,8 @@
 <?php
+	if (!isset($_SESSION)) session_start();
+	require_once dirname(__DIR__) . '/classes/pk_namkhoa.php';
+	if (!pk_namkhoa::dangNhap()) { http_response_code(403); echo 'Vui lòng đăng nhập lại.'; exit; }
+	if (!isset($_GET['mahs']) || !pk_namkhoa::maHopLe($_GET['mahs'])) { http_response_code(400); echo 'Mã hồ sơ không hợp lệ.'; exit; }
 	/**
 	 * File được tạo bởi Võ Văn Tây - DEV
 	 * Email: vvantay.leopard@gmail.com
@@ -15,6 +19,7 @@
 			trigger_error("The class '" . $TenLop . "' or the file '" . $TenLop . "' failed to spl_autoload ");
 	});
 	include("../function.php");
+	require_once '../classes/qvDataLaravels.php';
 
 	$thongtincoso = new thongtinphongkham();
 	$datacoso = $thongtincoso->LayDanhSach();
@@ -25,6 +30,15 @@
 	$tenbacsi = $datacoso[0]['tenbacsi'];
 	$icon = "<img style='width:1.2cm' src='".$icon."' >";
 	$mahs = $_GET['mahs'];
+	$phieukham = pkphieukhamphusan::where('mahs', $mahs)->first();
+	$tablichsu = 'tab_phieukhamthai_lichsu';
+	if (isset($phieukham->loai) && $phieukham->loai == 'khamphu') {
+		$tablichsu = 'tab_phieukhamphu_lichsu';
+	} elseif (isset($phieukham->loai) && $phieukham->loai == 'khamhiemmuon') {
+		$tablichsu = 'tab_phieukhamhiemmuon_lichsu';
+	} elseif (isset($phieukham->loai) && $phieukham->loai == 'khamnamkhoa') {
+		$tablichsu = 'tab_phieukhamnamkhoa_lichsu';
+	}
 	
 	$hoso = new pk_hoso();
 	$hoso->Set_mahs($mahs);	
@@ -51,7 +65,11 @@
 	<tr>
 		<td class='sitebar' id="tab_phieukhamthai_lichsu" onclick="lichsushow('tab_phieukhamthai_lichsu')" style='width:130px;text-align:center'>Phiếu khám thai</td>
 		<td class='sitetabs' id="tab_phieukhamphu_lichsu" onclick="lichsushow('tab_phieukhamphu_lichsu')" style='width:130px;text-align:center'>Phiếu khám Phụ</td>
+		<td class='sitetabs' id="tab_phieukhamhiemmuon_lichsu" onclick="lichsushow('tab_phieukhamhiemmuon_lichsu')" style='width:170px;text-align:center'>Phiếu khám hiếm muộn</td>
 		<td class='sitetabs' id="tab_donthuoc_lichsu" onclick="lichsushow('tab_donthuoc_lichsu')" style='width:100px;text-align:center'>Đơn thuốc</td>
+		<?php if (isset($phieukham->loai) && $phieukham->loai === 'khamnamkhoa') { ?>
+		<td class='sitetabs' id="tab_phieukhamnamkhoa_lichsu" onclick="lichsushow('tab_phieukhamnamkhoa_lichsu')" style='width:150px;text-align:center'>Phiếu khám Nam khoa</td>
+		<?php } ?>
 	</tr>
 </table>
 <div id="div_phieukhamthai_lichsu"  >
@@ -74,6 +92,33 @@
 	</table>	
 	<iframe style="width: 100%;height:30cm; border:none" src="./frames/phieukhamphukhoai_Inketqua_leo.php?mahs=<?= $mahs ?>&in=0"></iframe>
 </div>
+<div id="div_phieukhamhiemmuon_lichsu" style='display:none'>
+	<table style="width: 100%;font-size:9pt" border='0' cellpadding="0" cellspacing="0">
+		<tr>
+			<td style='width:30%'></td>
+			<td style='text-align:right'>
+				<img onclick="window.open('./frames/phieukhamhiemmuon_Inketqua_leo.php?mahs=<?php echo $mahs ?>', 'mywindow', 'width=800,height=800')" style='vertical-align:middle;cursor:pointer;' src='./images/printv2.png' title='In lại'>
+				<img onclick="Layphieukhamchitiet('<?php echo $mahs ?>')" style='vertical-align:middle;cursor:pointer;' src='./images/compose.png' title='Chỉnh sửa'>
+			</td>
+		</tr>
+	</table>
+	<iframe style="width:100%;height:30cm;border:none" src="./frames/phieukhamhiemmuon_Inketqua_leo.php?mahs=<?= $mahs ?>&in=0"></iframe>
+</div>
+<?php if (isset($phieukham->loai) && $phieukham->loai === 'khamnamkhoa') { ?>
+<div id="div_phieukhamnamkhoa_lichsu" style="display:none">
+	<table style="width:100%;font-size:9pt" border="0" cellpadding="0" cellspacing="0">
+		<tr>
+			<td style="width:30%"></td>
+			<td style="text-align:right">
+				<img onclick="window.open('./frames/phieukhamnamkhoa_Inketqua_leo.php?mahs=<?php echo $mahs ?>', 'phieunamkhoa', 'width=900,height=900')" style="vertical-align:middle;cursor:pointer" src="./images/printv2.png" title="In phiếu nam khoa" alt="In phiếu nam khoa">
+				<img onclick="Layphieukhamchitiet('<?php echo $mahs ?>')" style="vertical-align:middle;cursor:pointer" src="./images/compose.png" title="Chỉnh sửa phiếu nam khoa" alt="Chỉnh sửa phiếu nam khoa">
+			</td>
+		</tr>
+	</table>
+	<iframe title="Phiếu khám nam khoa" style="width:100%;height:30cm;border:none" src="./frames/phieukhamnamkhoa_Inketqua_leo.php?mahs=<?php echo $mahs ?>&amp;in=0"></iframe>
+</div>
+<?php } ?>
+<script>lichsushow('<?php echo $tablichsu ?>');</script>
 <div style='display:none' id='div_donthuoc_lichsu'>
 	<div style='width:100%;'>
 		<table style="width: 100%;font-size:9pt " border='0'  cellpadding="0" cellspacing="0">

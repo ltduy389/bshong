@@ -1,4 +1,8 @@
 <?php
+	if (isset($_POST['_loai']) && $_POST['_loai'] === 'khamnamkhoa') {
+		$namkhoaAction = 'save';
+		require __DIR__ . '/phieukham_namkhoa.php';
+	}
 	/**
 	 * File được tạo bởi Võ Văn Tây - DEV
 	 * Email: vvantay.leopard@gmail.com
@@ -26,6 +30,10 @@
 	 require_once '../classes/qvDataLaravels.php';
 if(isset($_POST["_mahs"])) $mahs = $_POST["_mahs"]; else $mahs = "";
 if(isset($_POST['_loai'])) $loai = $_POST['_loai']; else $loai ='';
+if ($mahs == '' || !in_array($loai, array('khamthai', 'khamphu', 'khamhiemmuon'), true)) {
+	echo 'ERROR';
+	exit;
+}
 if(isset($_POST['_khamtoanthan'])) $khamtoanthan = $_POST['_khamtoanthan']; else $khamtoanthan ='';
 if(isset($_POST['_tongkhamkhac'])) $tongkhamkhac = $_POST['_tongkhamkhac']; else $tongkhamkhac ='';
 if(isset($_POST['_phanphu'])) $phanphu = $_POST['_phanphu']; else $phanphu ='';
@@ -58,6 +66,10 @@ if(isset($_POST['_tucung'])) $tucung = $_POST['_tucung']; else $tucung ='';
 
 
 	$datapk = pkphieukhamphusan::where('mahs',$mahs)->first();
+	if (isset($datapk->loai) && $datapk->loai === 'khamnamkhoa') {
+		echo 'ERROR_CONFLICT';
+		exit;
+	}
 
 	/**
 	 * Set field 

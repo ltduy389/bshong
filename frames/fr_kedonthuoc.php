@@ -2,7 +2,7 @@
     <tr>
         <td style='height:400px;vertical-align:text-top'>
             <table border='0' style='width:100%; border-spacing: 5px;border-collapse: separate;'>
-				<tr>
+				<tr class="phieukham_formmau">
 					 <td style='width:100px;text-align:right; margin-right:10px'>Form Mẫu :</td>
 					 <td colspan='3' >
 						<select style='width:90%' id='formmau' onchange='Laymauchitiet()' onclick='checktontaiphieukham()' ></select>
@@ -64,6 +64,8 @@
 							<tr>
 								<td class='sitebar' id="tab_phieukhamthai" style='width:130px;text-align:center'>Phiếu khám thai</td>
 								<td class='sitetabs' id="tab_phieukhamphu" style='width:130px;text-align:center'>Phiếu khám Phụ</td>
+								<td class='sitetabs' id="tab_phieukhamhiemmuon" style='width:170px;text-align:center'>Phiếu khám hiếm muộn</td>
+								<td class='sitetabs' id="tab_phieukhamnamkhoa" style='width:150px;text-align:center'>Phiếu khám Nam khoa</td>
 								<td class='sitetabs' id="tab_donthuoc" style='width:100px;text-align:center'>Đơn thuốc</td>
 								<td class='sitetabs' id="tab_dichvu" style='width:100px;text-align:center'>Dịch vụ</td>
 								<td style='border-bottom:1px #15a3db solid'>
@@ -74,6 +76,7 @@
 						<table id='phieukhamthai' class='tb_phieukhamthai' style='width:100%; border-spacing: 5px;border-collapse: separate;' >
 									<?php require_once('./fr_phieukhamthai.php'); ?>
 						</table>						
+                        <?php require_once('./fr_phieukhamnamkhoa.php'); ?>
                         <table border='0' style='width:100%; border-spacing: 1px;border-collapse: separate;' id="kedon_thuoc">
                             <tr>
                                 <td style='width:120px'>Số ngày kê đơn:</td>
@@ -229,6 +232,32 @@
             <button style='width:100%;' class='btTimkiem'  onclick='lammoi()' id='btlammoiphieukhamphu'><img style='vertical-align:middle'
                                                                                          src='./images/icons8-repeat-16.png'>làm mới phiếu
             </button>
+        </td>
+        <td style='width:10%;display:none' class='nhomluuphieukhamhiemmuon'>
+            <button style='width:100%;' class='btAction' onclick="luukhamthai('khamhiemmuon',0)" id='btSavephieukhamhiemmuon'><img style='vertical-align:middle'
+                                                                                     src='./images/iconfinder_save_101253.png'>
+                Lưu
+            </button>
+        </td>
+        <td style='width:15%;display:none' class='nhomluuphieukhamhiemmuon'>
+            <button style='width:100%;' class='btAction' onclick="luukhamthai('khamhiemmuon',1)" id='btSaveVaInphieukhamhiemmuon'><img style='vertical-align:middle'
+                                                                                         src='./images/printer.png'> Lưu
+                và in
+            </button>
+        </td>
+        <td style='width:15%;display:none' class='nhomluuphieukhamhiemmuon'>
+            <button style='width:100%;' class='btTimkiem' onclick='lammoi()' id='btlammoiphieukhamhiemmuon'><img style='vertical-align:middle'
+                                                                                         src='./images/icons8-repeat-16.png'>làm mới phiếu
+            </button>
+        </td>
+        <td style='width:10%;display:none' class='nhomluuphieukhamnamkhoa'>
+            <button class='btAction' id='btSavephieukhamnamkhoa' onclick='luuNamKhoa(0)' style='width:100%'>Lưu</button>
+        </td>
+        <td style='width:15%;display:none' class='nhomluuphieukhamnamkhoa'>
+            <button class='btAction' id='btSaveVaInphieukhamnamkhoa' onclick='luuNamKhoa(1)' style='width:100%'>Lưu và in</button>
+        </td>
+        <td style='width:15%;display:none' class='nhomluuphieukhamnamkhoa'>
+            <button class='btAction' id='btInphieukhamnamkhoa' onclick='namKhoaIn()' style='width:100%;display:none'>In phiếu nam khoa</button>
         </td>
         <td style='width:15%'>
             <button style='width:100%;'  onclick="Inchidinh()"  class='btAction' id='btinchidinh'><img style='vertical-align:middle'

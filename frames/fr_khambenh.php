@@ -116,8 +116,10 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
         }
     }
 </style>
+<script type="text/javascript" src="./js/phieukham_namkhoa.js"></script>
 <script>
     var tongtien = 0;
+	var loaiphieukham = 'khamthai';
 	function BenhNhan(){
 		$.ajax({
 			type: "POST",
@@ -135,33 +137,12 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
 		});
 	}	
 	function lichsushow(item){
-		if(item == 'tab_phieukhamthai_lichsu'){
-			$('#tab_phieukhamthai_lichsu').removeClass('sitetabs').addClass('sitebar'); 
-			$('#tab_phieukhamphu_lichsu').removeClass('sitebar').addClass('sitetabs');			
-			$('#tab_donthuoc_lichsu').removeClass('sitebar').addClass('sitetabs');	
-			$('#div_phieukhamthai_lichsu').show();	
-			$('#div_phieukhamphu_lichsu').hide();	
-			$('#div_donthuoc_lichsu').hide();
-			console.log('ok');				
-		}
-			
-		if(item == 'tab_phieukhamphu_lichsu'){
-			$('#tab_phieukhamphu_lichsu').removeClass('sitetabs').addClass('sitebar'); 
-			$('#tab_phieukhamthai_lichsu').removeClass('sitebar').addClass('sitetabs');			
-			$('#tab_donthuoc_lichsu').removeClass('sitebar').addClass('sitetabs');	
-			$('#div_phieukhamthai_lichsu').hide();	
-			$('#div_phieukhamphu_lichsu').show();	
-			$('#div_donthuoc_lichsu').hide();	
-        };		
-
-		if(item == 'tab_donthuoc_lichsu'){
-			$('#tab_donthuoc_lichsu').removeClass('sitetabs').addClass('sitebar'); 
-			$('#tab_phieukhamthai_lichsu').removeClass('sitebar').addClass('sitetabs');			
-			$('#tab_phieukhamphu_lichsu').removeClass('sitebar').addClass('sitetabs');	
-			$('#div_phieukhamthai_lichsu').hide();	
-			$('#div_phieukhamphu_lichsu').hide();	
-			$('#div_donthuoc_lichsu').show();	
-        };		
+		var tabs = ['phieukhamthai', 'phieukhamphu', 'phieukhamhiemmuon', 'phieukhamnamkhoa', 'donthuoc'];
+		$.each(tabs, function(index, tab){
+			var selected = item == 'tab_' + tab + '_lichsu';
+			$('#tab_' + tab + '_lichsu').toggleClass('sitebar', selected).toggleClass('sitetabs', !selected);
+			$('#div_' + tab + '_lichsu').toggle(selected);
+		});
 	}
 		
 		
@@ -203,6 +184,7 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
     })
 
     function anhien_form_kedon() {
+		namKhoaNut();
 		s_formmau_f
         if ($('#mahs').val() == '') {
             $('#ngaykham').css('background-color', '#A4A4A4');
@@ -433,10 +415,16 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
             $('#tuoithai').val('');	
             $('#ngaydusanh').val('');
             $('#chidinh_thai').val('');
-            $('#huongxutri_thai').val('');	uuma		
+            $('#huongxutri_thai').val('');
 	}
 
     function anhien_form_button() {
+		namKhoaNut();
+		var chuacohoso = $('#mahs').val() == '';
+		$('#btSavephieukhamhiemmuon, #btSaveVaInphieukhamhiemmuon')
+			.prop('disabled', chuacohoso).toggleClass('btDis', chuacohoso).toggleClass('btAction', !chuacohoso);
+		$('#btlammoiphieukhamhiemmuon')
+			.prop('disabled', chuacohoso).toggleClass('btDis', chuacohoso).toggleClass('btTimkiem', !chuacohoso);
         if ($('#mahs').val() == '') {
             $("#btSaveDonThuocMoi").removeClass("btAction").addClass("btDis");
             $("#btSaveDonThuocMoi").prop("disabled", true);
@@ -537,6 +525,7 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
 
     //Tạo mới đơn thuốc//
     function ThemMoiHoSoMoi() {
+		namKhoaMoi();
         $("#mahs").val("");
         $('#ngaykham').val("<?php echo date('d/m/Y') ?>");
         $('#ngaytaikham').val("<?php echo date('d/m/Y', strtotime('+7 day ', strtotime(date('Y-m-d')))); ?>");
@@ -560,6 +549,7 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
                     $('#loading_save_2018').fadeOut(2000);
                 } else {
                     $("#mahs").val(data.trim());
+					if (loaiphieukham === 'khamnamkhoa') namKhoaTai();
                     anhien_form_button();
                     anhien_form_kedon();
                     LayDanhSachLichSuBenh();
@@ -573,8 +563,8 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
     }
 
     //Tạo mới đơn thuốc//
-    function SaveHoSoMoi(inl) {
-        $.ajax({
+    function SaveHoSoMoi(inl, onSaved) {
+        return $.ajax({
             type: "POST",
             url: "./actions/hoso_capnhat.php",
             data: {
@@ -603,12 +593,17 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
                 _diungvoithuoc: $("#diungvoithuoc").val(),
             },
             success: function (data) { //jAlert(data);
-                if (data == "ERROR") {
+				data = $.trim(data);
+                if (data == "" || data == "ERROR" || data == "ERROR_ADD" || data == "ERROR_UPDATE") {
                     $('#text_loading_save_2018').html('Lưu không thành công!');
                     $('#loading_save_2018').fadeIn(1);
                     $('#loading_save_2018').fadeOut(2000);
 
                 } else {
+					if (typeof onSaved === 'function') {
+						onSaved();
+						return;
+					}
                     if (inl != '1') {
                         $('#text_loading_save_2018').html('Lưu thành công!');
                         $('#loading_save_2018').fadeIn(1);
@@ -633,7 +628,16 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
     }
 
 	function luukhamthai(loai,inh){
-	   SaveHoSoMoi(0);
+	   if (loai === 'khamnamkhoa') { luuNamKhoa(inh); return; }
+	   if (namKhoa.saved === $('#mahs').val() && namKhoa.saved) {
+		   jAlert('Hồ sơ này đã có phiếu nam khoa. Vui lòng tạo hồ sơ mới cho loại phiếu khác.');
+		   return;
+	   }
+	   if ($('#mahs').val() == '') {
+		   jAlert('Vui lòng tạo phiếu khám trước!');
+		   return false;
+	   }
+	   SaveHoSoMoi(0, function(){
        $.ajax({
             type: "POST",
             url: "./actions/hoso_capnhat_phieukham.php",
@@ -669,28 +673,45 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
 				_ngaydusanh: $('#ngaydusanh').val(),
             },
             success: function (data) {
+					if ($.trim(data) != 'true') {
+						jAlert('Lưu phiếu khám không thành công!');
+						return;
+					}
+					$('#text_loading_save_2018').html('Lưu thành công!');
+					$('#loading_save_2018').fadeIn(1).fadeOut(2000);
+					anhien_form_button();
+					anhien_form_kedon();
+					LayDanhSachLichSuBenh();
 					if(loai=='khamthai' && inh == 1){			
 									var path = './frames/phieukhamthai_Inketqua_leo.php?mahs=' + $("#mahs").val();
 									window.open(path, 'mywindow', 'width=800,height=800');
 					}else if(loai=='khamphu' && inh == 1){
 						var path = './frames/phieukhamphukhoai_Inketqua_leo.php?mahs=' + $("#mahs").val();
 						window.open(path, 'mywindow', 'width=800,height=800');						
+					}else if(loai=='khamhiemmuon' && inh == 1){
+						var path = './frames/phieukhamhiemmuon_Inketqua_leo.php?mahs=' + $("#mahs").val();
+						window.open(path, 'mywindow', 'width=800,height=800');
 					}
-			}
-	   })
+			},
+			error: function(jqXHR, exception) { errorInfo(jqXHR, exception); }
+	   });
+	   });
 	}
 
 	function moformmau(){
 		$('#tenmau').val('');
 		$('#formmau_f').dialog('open');
 	}
-	function loaddsmau(){
+	function loaddsmau(maMau){
+	   var loaiMau = loaiphieukham;
        $.ajax({
             type: "POST",
             url: "./actions/Laydsmau.php",
-            data: {},
+            data: {_loai: loaiMau},
             success: function (result) {
+				if ((loaiMau === 'khamnamkhoa') !== (loaiphieukham === 'khamnamkhoa')) return;
 				$('#formmau').html(result);
+				if (maMau) $('#formmau').val(maMau);
 				}
             });
 	}	
@@ -701,17 +722,20 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
 	};
 	
 	function loadlismau(){
+	   var loaiMau = loaiphieukham;
        $.ajax({
             type: "POST",
             url: "./actions/Laylistmau.php",
-            data: {_tenmau:$('#s_tenmau').val()},
+            data: {_tenmau:$('#s_tenmau').val(), _loai: loaiMau},
             success: function (result) {
+				if ((loaiMau === 'khamnamkhoa') !== (loaiphieukham === 'khamnamkhoa')) return;
 				$('#fr_dmformmau').html(result);
 			}
           });		
 	}
 	
 	function Luumau(){
+	   if (loaiphieukham === 'khamnamkhoa') { namKhoaLuuMau(); return; }
 	   if($("#tenmau").val() == ''){
 		   jAlert('Tên mẫu không được bỏ trống');
 		   return false;
@@ -722,7 +746,7 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
             data: {
                 _tenmau: $("#tenmau").val(),
                 _mahs: $("#mahs").val(),
-				_loai: 'thai',
+				_loai: loaiphieukham,
 				_tuicung: $('#tuicung').val(),
 				_becaotucung: $('#becaotucung').val(),
 				_timthai1: $('#timthai').val(),
@@ -768,6 +792,10 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
                 _diungvoithuoc: $("#diungvoithuoc").val(),				
             },
             success: function (data) {
+				if ($.trim(data) != 'true') {
+					jAlert('Lưu mẫu không thành công!');
+					return;
+				}
 				$('#formmau_f').dialog('close');
 				setTimeout(function(){loaddsmau() }, 100);
 			}
@@ -782,15 +810,24 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
 	}
 	
 	function Laymauchitiet(){
-
+		if ($('#formmau').val() == '') return;
+		var loaiMau = loaiphieukham;
+		var mahsHienTai = $('#mahs').val();
 		   $.ajax({
 				type: "POST",
 				url: "./actions/phieukham_mau_json.php",
 				cache: false,
-				data: {_mahs: $('#formmau').val()},
+				data: {_mahs: $('#formmau').val(), _loai: loaiMau},
 				dataType: "json",				
 				success: function (json) {
-					$('#tuicung').val(json.tucung);
+					if (loaiMau !== loaiphieukham || mahsHienTai !== $('#mahs').val()) return;
+					if (loaiMau === 'khamnamkhoa') {
+						if (!json || !json.ok) { jAlert(json && json.message ? json.message : 'Không thể lấy phiếu mẫu nam khoa.'); return; }
+						namKhoaApDungMau(json.data);
+						return;
+					}
+					if (!json) return;
+					$('#tuicung').val(json.tuicung);
 					$('#becaotucung').val(json.becaotucung);
 					$('#timthai').val(json.timthai1);
 					$('#cogo').val(json.cogo);
@@ -840,8 +877,16 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
 				data: {_mahs: _mahs},
 				dataType: "json",				
 				success: function (json) {
+					if (!json || !json.mahs) { jAlert('Không thể nạp phiếu khám. Vui lòng kiểm tra hồ sơ và phiên đăng nhập.'); return; }
 					$('#mahs').val(_mahs);
-					$('#tuicung').val(json.tucung);
+					if (json.loai === 'khamnamkhoa') {
+						namKhoaNap(json);
+						$('#tab_phieukhamnamkhoa').click();
+						anhien_form_button(); anhien_form_kedon();
+						$('#showlichsu').dialog('close');
+						return;
+					}
+					$('#tuicung').val(json.tuicung);
 					$('#becaotucung').val(json.becaotucung);
 					$('#timthai').val(json.timthai1);
 					$('#cogo').val(json.cogo);
@@ -895,7 +940,13 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
 						anhien_form_button();
 						anhien_form_kedon();
 						$('#showlichsu').dialog('close');						
-					}					
+					}
+					if(json.loai == 'khamhiemmuon'){
+						$('#tab_phieukhamhiemmuon').click();
+						anhien_form_button();
+						anhien_form_kedon();
+						$('#showlichsu').dialog('close');
+					}
 				}
 		   })
 		}
@@ -963,14 +1014,17 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
     }
 
 	function fr_formmau_Xoa(madt, tenthuoc) {
-			jConfirm(" Xác nhận xóa mẫu<b>" + tenthuoc + "</b>", "Cảnh Báo", function (r) {
+			var tenMauHienThi = $('<div>').text(tenthuoc).html();
+			jConfirm(" Xác nhận xóa mẫu<b>" + tenMauHienThi + "</b>", "Cảnh Báo", function (r) {
 				if (r) {
 					$.ajax({
 						type: "POST",
 						url: "./actions/xoaformmau.php",
 						data: {_mahs: madt},
 						success: function (result) {
+							if ($.trim(result) !== '') { jAlert('Xóa mẫu không thành công. Vui lòng kiểm tra phiên đăng nhập.'); return; }
 							loadlismau();
+							loaddsmau();
 						},
 						error: function (jqXHR, exception) {
 							errorInfo(jqXHR, exception);
@@ -1692,74 +1746,32 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
         })
 
        function toggeTabKe(item) {
-
-            if (item == 'thuoc') {
-                $('#tab_donthuoc').removeClass('sitetabs').addClass('sitebar');
-				$('#tab_dichvu').removeClass('sitebar').addClass('sitetabs');
-				$('#tab_phieukhamthai').removeClass('sitebar').addClass('sitetabs');
-				$('#tab_phieukhamphu').removeClass('sitebar').addClass('sitetabs');
-				
-                $('#tb_ds_thuoc').show();
-                $('#dsDonThuoc').show();
-                $('#kedon_thuoc').show();
-				$('.nhomluuthuoc').show();
-                $('#phieukhamthai').hide();
-				$('.nhomluuphieukhamthai').hide();
-				$('.nhomluuphieukhamphu').hide();
-                $('#tb_ds_dichvu').hide();
-                $('#dsDichVu').hide();
-                
-
-            }else if (item == 'dichvu') {
-                $('#tab_donthuoc').removeClass('sitebar').addClass('sitetabs');
-                $('#tab_dichvu').removeClass('sitetabs').addClass('sitebar');
-				$('#tab_phieukhamthai').removeClass('sitebar').addClass('sitetabs');
-				$('#tab_phieukhamphu').removeClass('sitebar').addClass('sitetabs');
-				
-                $('#tb_ds_thuoc').hide();
-                $('#dsDonThuoc').hide();
-                $('#kedon_thuoc').hide();
-				$('.nhomluuthuoc').hide();
-                $('#phieukhamthai').hide();
-				$('.nhomluuphieukhamthai').hide();
-				$('.nhomluuphieukhamphu').hide();				
-                $('#tb_ds_dichvu').show();
-                $('#dsDichVu').show();
-				
-            }else if (item == 'khamthai') {
-                $('#tab_donthuoc').removeClass('sitebar').addClass('sitetabs');
-                $('#tab_dichvu').removeClass('sitebar').addClass('sitetabs');
-				$('#tab_phieukhamthai').removeClass('sitetabs').addClass('sitebar');
-				$('#tab_phieukhamphu').removeClass('sitebar').addClass('sitetabs');
-				
-                $('#tb_ds_thuoc').hide();
-                $('#dsDonThuoc').hide();
-                $('#kedon_thuoc').hide();
-				$('.nhomluuthuoc').hide();
-				$('.nhomluuphieukhamthai').show();
-				$('.nhomluuphieukhamphu').hide();
-                $('#phieukhamthai').show();
-                $('#tb_ds_dichvu').hide();
-                $('#dsDichVu').hide();
-                $('.classthai').show();
-                $('.classphu').hide();
-            }else if (item == 'khamphu') {
-                $('#tab_donthuoc').removeClass('sitebar').addClass('sitetabs');
-                $('#tab_dichvu').removeClass('sitebar').addClass('sitetabs');
-				$('#tab_phieukhamthai').removeClass('sitebar').addClass('sitetabs');
-				$('#tab_phieukhamphu').removeClass('sitetabs').addClass('sitebar');
-				
-                $('#tb_ds_thuoc').hide();
-                $('#dsDonThuoc').hide();
-                $('#kedon_thuoc').hide();
-				$('.nhomluuthuoc').hide();
-				$('.nhomluuphieukhamthai').hide();
-				$('.nhomluuphieukhamphu').show();
-                $('#phieukhamthai').show();
-                $('#tb_ds_dichvu').hide();
-                $('.classthai').hide();
-                $('.classphu').show();
-            }
+			var loaiMauCu = loaiphieukham;
+			var tabs = {
+				thuoc: 'tab_donthuoc', dichvu: 'tab_dichvu',
+				khamthai: 'tab_phieukhamthai', khamphu: 'tab_phieukhamphu',
+				khamhiemmuon: 'tab_phieukhamhiemmuon', khamnamkhoa: 'tab_phieukhamnamkhoa'
+			};
+			$.each(tabs, function(loai, tab){
+				$('#' + tab).toggleClass('sitebar', item == loai).toggleClass('sitetabs', item != loai);
+			});
+			var laphieukham = item == 'khamthai' || item == 'khamphu' || item == 'khamhiemmuon';
+			if (laphieukham) loaiphieukham = item;
+			if (item === 'khamnamkhoa') loaiphieukham = item;
+			$('#phieukhamnamkhoa').toggle(item === 'khamnamkhoa');
+			$('.nhomluuphieukhamnamkhoa').toggle(item === 'khamnamkhoa');
+			if ((loaiMauCu === 'khamnamkhoa') !== (loaiphieukham === 'khamnamkhoa')) loaddsmau();
+			if (item === 'khamnamkhoa') namKhoaTai();
+			$('#tb_ds_thuoc, #dsDonThuoc, #kedon_thuoc, .nhomluuthuoc').toggle(item == 'thuoc');
+			$('#tb_ds_dichvu, #dsDichVu').toggle(item == 'dichvu');
+			$('#phieukhamthai').toggle(laphieukham);
+			$('.nhomluuphieukhamthai').toggle(item == 'khamthai');
+			$('.nhomluuphieukhamphu').toggle(item == 'khamphu');
+			$('.nhomluuphieukhamhiemmuon').toggle(item == 'khamhiemmuon');
+			if (laphieukham) {
+				$('.classthai').toggle(item == 'khamthai');
+				$('.classphu').toggle(item != 'khamthai');
+			}
         }
 
         $('#tab_dichvu').click(function () {
@@ -1773,7 +1785,13 @@ $tenbacsi = $datacoso[0]['tenbacsi'];
         });	
 		$('#tab_phieukhamphu').click(function () {
             toggeTabKe('khamphu');
-        });	
+        });
+		$('#tab_phieukhamhiemmuon').click(function () {
+            toggeTabKe('khamhiemmuon');
+        });
+		$('#tab_phieukhamnamkhoa').click(function () {
+            toggeTabKe('khamnamkhoa');
+        });
 		
 			
     })

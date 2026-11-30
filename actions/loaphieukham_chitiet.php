@@ -1,53 +1,27 @@
 <?php
-/**
- * File du?c t?o b?i Ðoàn Thanh Vu - DEV
- * Email: dtvu.leopardsolutions@gmail.com
- * Công ty C? ph?n LeoPard
- * Website: leopardjsc.com
- * Date created: 22/06/2024 10:21:00 PM
- */
-
-if (!isset($_SESSION)) {
-	session_start();
+if (isset($_POST['_loai']) && $_POST['_loai'] === 'khamnamkhoa') {
+    $namkhoaAction = 'read';
+    require __DIR__ . '/phieukham_namkhoa.php';
 }
-date_default_timezone_set('Asia/Ho_Chi_Minh');
-spl_autoload_register(function ($TenLop) {
-	$autoload = true;
-	$index = 1;
-	$rootPath = dirname(__DIR__);
-	while ($autoload) {
-		$filePath = $rootPath . "/classes/$TenLop.php";
-		if (file_exists($filePath)) {
-			require_once $filePath;
-			$autoload = false;
-		} else {
-			$index++;
-		}
-		$rootPath .= '/..';
-		if ($index == 10) $autoload = false;
-	}
-});
-require_once '../classes/qvDataLaravels.php';
-function doingay($str){
-	$ar = explode(" ",$str);
-	$ar1 = explode("-",$ar[0]);
-	return $ar1[2]."/".$ar1[1]."/".$ar1[0];
+if (!isset($_SESSION)) session_start();
+require_once dirname(__DIR__) . '/classes/pk_namkhoa.php';
+header('Content-Type: application/json; charset=utf-8');
+function doingay($value)
+{
+    if (!$value || substr($value, 0, 10) === '0000-00-00') return '';
+    return substr($value, 8, 2) . '/' . substr($value, 5, 2) . '/' . substr($value, 0, 4);
 }
-/**
- * Post field
- */
-
-if (isset($_POST['_mahs'])) {
-	$sql= " SELECT hs.*,bn.*,pk.* FROM `pk_hoso` hs 
-INNER JOIN pk_benhnhan bn ON bn.id = hs.mabn 
-INNER JOIN pk_phieukhamphusan pk ON pk.mahs = hs.mahs WHERE hs.mahs='".$_POST['_mahs']."' ";
-	$service = new dataservice();
-	$dataBN = $service->ExecuteQuery($sql);	
-	unset($dataBN[0]['id']);
-
-	$dataBN[0]['ngaykham'] = doingay($dataBN[0]['ngaykham']);
-	$dataBN[0]['ngaytaikham'] = doingay($dataBN[0]['ngaytaikham']);
-	echo json_encode($dataBN[0]);
-} else {
-	echo '[]';
+try {
+    if (!pk_namkhoa::dangNhap()) { echo '[]'; exit; }
+    $mahs = isset($_POST['_mahs']) ? $_POST['_mahs'] : '';
+    $service = new pk_namkhoa();
+    $data = $service->chiTiet($mahs);
+    if (!$data) { echo '[]'; exit; }
+    unset($data['id']);
+    if ($data['loai'] === pk_namkhoa::LOAI) $data['benhsu'] = $data['benhsu_namkhoa'];
+    $data['ngaykham'] = doingay($data['ngaykham']);
+    $data['ngaytaikham'] = doingay($data['ngaytaikham']);
+    echo json_encode($data);
+} catch (Exception $e) {
+    echo '[]';
 }

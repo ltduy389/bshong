@@ -1,4 +1,8 @@
 <?php
+	if (isset($_POST['_loai']) && $_POST['_loai'] === 'khamnamkhoa') {
+		$namkhoaAction = 'template_save';
+		require __DIR__ . '/phieukham_namkhoa.php';
+	}
 	/**
 	 * File được tạo bởi Võ Văn Tây - DEV
 	 * Email: vvantay.leopard@gmail.com

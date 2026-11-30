@@ -1,41 +1,17 @@
 <?php
-/**
- * File du?c t?o b?i Ðoàn Thanh Vu - DEV
- * Email: dtvu.leopardsolutions@gmail.com
- * Công ty C? ph?n LeoPard
- * Website: leopardjsc.com
- * Date created: 22/06/2024 10:21:00 PM
- */
-
-if (!isset($_SESSION)) {
-	session_start();
+if (isset($_POST['_loai']) && $_POST['_loai'] === 'khamnamkhoa') {
+    $namkhoaAction = 'template_read';
+    require __DIR__ . '/phieukham_namkhoa.php';
 }
-date_default_timezone_set('Asia/Ho_Chi_Minh');
-spl_autoload_register(function ($TenLop) {
-	$autoload = true;
-	$index = 1;
-	$rootPath = dirname(__DIR__);
-	while ($autoload) {
-		$filePath = $rootPath . "/classes/$TenLop.php";
-		if (file_exists($filePath)) {
-			require_once $filePath;
-			$autoload = false;
-		} else {
-			$index++;
-		}
-		$rootPath .= '/..';
-		if ($index == 10) $autoload = false;
-	}
-});
-require_once '../classes/qvDataLaravels.php';
-
-/**
- * Post field
- */
-
-if (isset($_POST['_mahs'])) {
-	$dataBN = pkphieukhamphusanmau::where('mahs',$_POST['_mahs'])->first();
-	echo json_encode($dataBN);
-} else {
-	echo '[]';
+if (!isset($_SESSION)) session_start();
+require_once dirname(__DIR__) . '/classes/pk_namkhoa.php';
+header('Content-Type: application/json; charset=utf-8');
+try {
+    if (!pk_namkhoa::dangNhap()) { echo '[]'; exit; }
+    $mahs = isset($_POST['_mahs']) ? $_POST['_mahs'] : '';
+    $loai = isset($_POST['_loai']) ? $_POST['_loai'] : '';
+    $service = new pk_namkhoa();
+    echo json_encode($service->layMau($mahs, $loai));
+} catch (Exception $e) {
+    echo '[]';
 }
