@@ -20,10 +20,19 @@
 		return false;
 	}
 	
-    require_once("function.php");
-    require_once("lp-config.php");
-    $sc = new SystemConfig(); 
-	if(!isset($_SESSION["manguoidung_pkdk"])) $_SESSION["manguoidung_pkdk"] = '';		
+    if (!isset($_SESSION["manguoidung_pkdk"])) {
+        $_SESSION["manguoidung_pkdk"] = '';
+    }
+    $isLoggedIn = is_scalar($_SESSION["manguoidung_pkdk"])
+        && (string) $_SESSION["manguoidung_pkdk"] !== '';
+    $pageTitle = 'Phần mềm quản lý khám bệnh';
+    // Do not run legacy database-dependent initialization on the public login page.
+    if ($isLoggedIn) {
+        require_once("function.php");
+        require_once("lp-config.php");
+        $sc = new SystemConfig();
+        $pageTitle = $sc->Get_title();
+    }
 
 	if(!check_https()){
 		
@@ -35,7 +44,7 @@
 
 <html>
     <head>
-        <title><?php echo $sc->Get_title(); ?></title>
+        <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
         <link rel="stylesheet" type="text/css" href="css/style.css" />
         <link rel="stylesheet" type="text/css" href="css/style.css" />
@@ -480,7 +489,7 @@
 	
 	<body>
 		<table style='width:100%;height:100%' border='1'>
-		<?php if($_SESSION["manguoidung_pkdk"] != ''){ ?>
+		<?php if($isLoggedIn){ ?>
 			<tr>
 				<td style='width:20%;vertical-align:top;background-color:#FFFFFF'>
 				<?php     require_once("frames/fr_menu.php"); ?>
@@ -507,7 +516,7 @@
 				</td>
 				<td>
 					Phần mềm quản lý khám bệnh<br>
-					Thiết kế: KS. Lê Tuấn Duy | Điện thoại: 0901 223 599
+					Thiết kế: KS. Lê Tuấn Duy | Điện thoại: 0901 223 599 | Công ty cổ phần Leopardjsc - Công nghệ mới - cuộc sống mới
 				</td>
 			</tr>
 		<?php }else{ ?>
@@ -609,7 +618,7 @@
 			<tr>
 				<td  style='height:8%'>
 					Phần mềm quản lý khám bệnh<br>
-					Thiết kế: KS. Lê Tuấn Duy | Điện thoại: 0901 223 599 
+					Thiết kế: KS. Lê Tuấn Duy | Điện thoại: 0901 223 599 | Công ty cổ phần Leopardjsc - Công nghệ mới - cuộc sống mới
 				</td>
 			</tr>
 		<?php } ?>

@@ -130,7 +130,7 @@ Không chạy `composer update` hay thay toàn bộ `classes/Illuminate/` khi ch
 
 ### 5.1. Khởi động giao diện
 
-`index.php` bắt đầu session, đăng ký autoload, nạp `function.php` và `lp-config.php`. Nếu `$_SESSION['manguoidung_pkdk']` rỗng, trang hiển thị form đăng nhập. Nếu có giá trị, trang nạp `frames/fr_menu.php` và gọi AJAX tải `frames/fr_timkiembenhnhan.php` vào `#noidung`.
+`index.php` bắt đầu session và đăng ký autoload. Nếu `$_SESSION['manguoidung_pkdk']` rỗng, trang hiển thị form đăng nhập với tiêu đề cố định, không nạp `function.php`/`lp-config.php`. Nếu có giá trị, trang nạp hai file đó, rồi nạp `frames/fr_menu.php` và gọi AJAX tải `frames/fr_timkiembenhnhan.php` vào `#noidung`.
 
 `frames/fr_menu.php` lấy cây menu bằng lớp `menu` đã mã hóa. Các trường menu được sử dụng gồm `mamenu`, `menu_cha`, `link`, `danhmuc`, `icon`, `tenmenu`. Hàm JavaScript `ShowF(path, div, tenmenu)` thêm `.php` vào đường dẫn và tải fragment vào vùng nội dung hoặc dialog danh mục.
 
@@ -158,11 +158,12 @@ sequenceDiagram
     participant S as dataservice
     participant D as Database
     B->>L: POST _user, _pass
-    L->>S: ExecuteQuery truy vấn pk_nguoidung
-    S->>D: SELECT tài khoản
+    L->>S: GetUserForLogin(_user)
+    S->>D: SELECT tài khoản (đã escape, LIMIT 2)
     D-->>L: Kết quả truy vấn
     L->>L: base64_decode và tách chuỗi bằng LEODUY
     alt Mật khẩu khớp
+        L->>L: session_regenerate_id(true)
         L->>L: Gán manguoidung_pkdk, tennguoidung_pkdk
         L-->>B: Chuỗi rỗng
         B->>B: Reload index.php
@@ -173,7 +174,7 @@ sequenceDiagram
 
 Mật khẩu hiện được lưu dưới dạng base64 của chuỗi ghép tên đăng nhập, dấu phân cách `LEODUY` và mật khẩu. Đây là định dạng có thể đảo ngược, không phải password hash. `actions/doimatkhau_xuly.php` và `frames/themnguoidungxuly.php` sử dụng cùng định dạng. Tài liệu chỉ ghi quy ước, không đưa giá trị tài khoản thực tế.
 
-`dangxuat_xuly.php` đặt hai session đăng nhập thành chuỗi rỗng; không có lời gọi `session_destroy()` trong file này. Không thấy `session_regenerate_id()` ở luồng đăng nhập đọc được.
+`dangxuat_xuly.php` đặt hai session đăng nhập thành chuỗi rỗng; không có lời gọi `session_destroy()` trong file này. Đăng nhập thành công sẽ đổi mã session bằng `session_regenerate_id(true)`. Sai tên hoặc sai mật khẩu đều trả cùng một thông báo.
 
 ### 6.2. Hai họ tên session
 
@@ -212,7 +213,9 @@ frames hoặc actions
   -> database
 ```
 
-`dataservice.php`, `dataserviceLog.php`, `dataserviceQLBA.php` đều đã mã hóa. Những phương thức như `ExecuteQuery`, `ExecuteNonQuery`, `ExecuteQueryFull` được xác nhận qua nơi gọi. Không đủ bằng chứng đọc tĩnh để khẳng định nội bộ kết nối của các file đó dùng API PHP nào hoặc có transaction/escaping như thế nào.
+`dataservice.php` là source đọc được từ 29/12/2026 (thay bản Zend Guard, các số liệu kiểm kê ở mục 1 là của ngày khảo sát), dùng extension `mysql_*` nên không chạy trên PHP 7 trở lên. File tự gọi `session_start()` khi được nạp nếu chưa có session. `ExecuteQuery`, `ExecuteNonQuery`, `ExecuteQueryFull`, `ExecuteScalar` yêu cầu `$_SESSION['manguoidung_pkdk']` khác rỗng; nếu không, request dừng với nội dung `Vui lòng đăng nhập lại!`, kể cả ở endpoint JSON. Truy vấn trước đăng nhập chỉ đi qua `GetUserForLogin()`; `ExecuteQueryNguoiDung()` không kiểm tra session, không dùng cho nghiệp vụ khác. Lỗi SQL ghi vào `log/error/show_sql_error_dd_mm_yyyy.txt`.
+
+`dataserviceLog.php`, `dataserviceQLBA.php` vẫn mã hóa. Không đủ bằng chứng đọc tĩnh để khẳng định nội bộ kết nối của hai file đó dùng API PHP nào hoặc có transaction/escaping như thế nào.
 
 `classes/oppinc.php` là lớp CRUD tổng quát đọc được:
 
@@ -431,9 +434,9 @@ Tránh JOIN bằng tên cột phỏng đoán. Đặc biệt không thay `bn.id =
 
 | Điểm quan sát | Bằng chứng / tác động |
 | --- | --- |
-| SQL ghép chuỗi từ đầu vào | Luồng đăng nhập, `oppinc` và nhiều lớp nghiệp vụ. Không thấy prepared binding ở những đoạn đó; cần kiểm tra và cải thiện tại luồng được sửa. |
+| SQL ghép chuỗi từ đầu vào | `oppinc`, `doimatkhau_xuly.php` và nhiều lớp nghiệp vụ; luồng đăng nhập đã escape đầu vào. Không thấy prepared binding ở những đoạn đó; cần kiểm tra và cải thiện tại luồng được sửa. |
 | Mật khẩu có thể giải mã | Đăng nhập, đổi mật khẩu và tạo người dùng cùng dùng base64. Không thay riêng một đầu luồng nếu chưa hỗ trợ chuyển đổi định dạng cũ. |
-| Kiểm tra quyền chưa tập trung | `index.php` kiểm tra session để dựng UI, nhưng nhiều action đọc được không chặn request khi chưa đăng nhập. Chưa kiểm chứng toàn bộ hành vi trong helper mã hóa. |
+| Kiểm tra quyền chưa tập trung | `index.php` kiểm tra session để dựng UI, nhưng nhiều action đọc được không tự chặn request khi chưa đăng nhập. `dataservice` chặn truy vấn khi thiếu session PKDK; đường Eloquent/PDO không đi qua lớp chặn này, và chưa có phân quyền theo người dùng. Chưa kiểm chứng toàn bộ hành vi trong helper mã hóa. |
 | Hai họ session không thống nhất | Một số thao tác đọc khóa TYT trong khi đăng nhập ghi khóa PKDK. Có thể làm thiếu người thực hiện hoặc thông tin log. |
 | Model và PRIMARY KEY không khớp | Nhiều model Eloquent dùng `id`, còn schema dùng mã nghiệp vụ làm PRIMARY KEY. |
 | Schema khác nhau giữa bảng thuốc tháng | Thấy trực tiếp qua metadata; sửa code ghi cột mới có thể lỗi với hồ sơ tháng cũ. |
@@ -540,7 +543,7 @@ Các kiểm tra đã thực hiện trong phiên này và phiên cấu hình IIS 
 
 - Cả 139 file PHP nghiệp vụ đọc được trong phạm vi kiểm kê đều vượt qua `php -l` bằng PHP 5.4.45. Đây là kiểm tra cú pháp, không kiểm tra đúng nghiệp vụ.
 - Helper mã hóa `function.php` được nạp thành công khi có Zend Guard Loader.
-- `dataservice` mã hóa thực hiện được truy vấn vô hại `SELECT 1`.
+- `dataservice` bản mã hóa (trước 29/12/2026) thực hiện được truy vấn vô hại `SELECT 1`.
 - Trang đăng nhập tại hai URL loopback trả HTTP 200 từ IIS 10, có session cookie và không hiển thị lỗi thiếu Zend Guard.
 - CSS, JavaScript chính và ảnh nền trả HTTP 200.
 - Request đăng nhập với tên ngẫu nhiên không tồn tại truy vấn database và trả thông báo đúng; chưa dùng tài khoản thực để kiểm tra toàn bộ màn hình sau đăng nhập.
@@ -551,7 +554,7 @@ Chưa có bằng chứng một bộ test tự động riêng của ứng dụng 
 
 ## 16. Các câu hỏi còn mở
 
-- Nội bộ kết nối, xử lý lỗi, transaction và escaping trong các lớp `dataservice*` mã hóa là gì?
+- Nội bộ kết nối, xử lý lỗi, transaction và escaping trong `dataserviceLog` và `dataserviceQLBA` mã hóa là gì?
 - `LayID` bảo đảm sinh mã duy nhất và đồng thời như thế nào? Cấu trúc mã nào là hợp đồng chính thức?
 - Ý nghĩa đầy đủ của mọi giá trị `tinhtrang` theo từng module là gì?
 - Model TYT nào còn được sử dụng ngoài các nơi gọi đọc được? Có database hoặc cấu hình triển khai khác không?
@@ -584,7 +587,7 @@ Getter/setter được lược bỏ ở cột phương thức để làm nổi b
 | [classes/LayID.php](classes/LayID.php) | Z | — | — |
 | [classes/baocaothongke.php](classes/baocaothongke.php) | R | `LayDanhSach`, `LayDanhSachPhanTrang`, `LayThongTinDonThuoc`, `Baocaokhambenh`, `Baocaokhambenh_demsoluong`, `thongkekhambenh`, `Baocaokhambenh_phantrang`, `thongkesudungthuoc_demsoluong`, `thongkesudungthuoc_Tongsoluong`, `Baocaosieuam_demsoluong`, `Baocaosieuam_phantrang`, `thongkesieuam`, `Baocaonoisoi_demsoluong`, `Baocaonoisoi_phantrang`, `Baocaoxquang_demsoluong`, `Baocaoxquang_phantrang`, `thongkenoisoi`, `thongkexquang` | `pk_benhnhan`, `pk_donthuoc`, `pk_hoso`, `pk_noisoi`, `pk_sieuam`, `pk_xquang` |
 | [classes/benhnhan.php](classes/benhnhan.php) | R | `LayDanhSach`, `LayDanhSachPhanTrang`, `LayDanhSach_Timkiem`, `LayDanhSachPhanTrang_Timkiem`, `LayThongTinBenhNhanTheoIDBN`, `LayThongTinBenhNhanTheoMaBN` | `pk_benhnhan` |
-| [classes/dataservice.php](classes/dataservice.php) | Z | — | — |
+| [classes/dataservice.php](classes/dataservice.php) | R | `GetUserForLogin`, `ExecuteQuery`, `ExecuteNonQuery`, `ExecuteQueryFull`, `ExecuteScalar`, `ExecuteQueryNguoiDung`, `sqlQuote`, `QuoteSmart` | `pk_nguoidung` |
 | [classes/dataserviceLog.php](classes/dataserviceLog.php) | Z | — | — |
 | [classes/dataserviceQLBA.php](classes/dataserviceQLBA.php) | Z | — | — |
 | [classes/dmcachdungthuoc.php](classes/dmcachdungthuoc.php) | Z | — | — |
