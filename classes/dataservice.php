@@ -1,8 +1,14 @@
 <?php
-    if(!isset($_SESSION)) 
-    { 
-        session_start(); 
-    } 
+    if (!isset($_SESSION)) {
+        if (!headers_sent()) {
+            session_start();
+        } elseif (isset($_COOKIE[session_name()])) {
+            // Trang đã in HTML trước khi nạp class: vẫn đọc session từ cookie,
+            // nhưng không gửi header cache để tránh cảnh báo "headers already sent".
+            session_cache_limiter('');
+            session_start();
+        }
+    }
 	ini_set('MAX_EXECUTION_TIME', -1);
     class dataservice
     {
